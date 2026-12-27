@@ -16,12 +16,12 @@
     },
     {
       "name": "hardware-anything",
-      "description": "Inspect host sensors and compare simulated moves over MCP.",
-      "version": "0.3.1",
+      "description": "Connect AI agents to real physical hardware: cameras, USB serial/ESP32, SCPI, Modbus TCP, MQTT 3.1.1, and servos over CLI, MCP, and OpenMHS.",
+      "version": "0.4.0",
       "source": {
         "source": "github",
         "repo": "roamloop/hardware-anything",
-        "ref": "v0.3.1"
+        "ref": "v0.4.0"
       }
     }
   ]
