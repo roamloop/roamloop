@@ -1,0 +1,6 @@
+{
+  "originalFile":"rates-before.xlsx",
+  "editedFile":"rates-after.xlsx",
+  "rule":{"address":"Rates!B2","before":10,"after":12},
+  "lang":"en"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "definition-study",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@modelcontextprotocol/server-everything": "2.5.1",
+    "@modelcontextprotocol/server-filesystem": "2.6.0",
+    "@modelcontextprotocol/server-memory": "2.2.4",
+    "@modelcontextprotocol/server-sequential-thinking": "2.2.2",
+    "@notionhq/notion-mcp-server": "2.7.0",
+    "@playwright/mcp": "0.0.88",
+    "@upstash/context7-mcp": "4.9.20",
+    "chrome-devtools-mcp": "1.17.0"
+  }
+}

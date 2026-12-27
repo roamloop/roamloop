@@ -1,0 +1,253 @@
+{
+  "affected": 24,
+  "audit": {
+    "partial": false,
+    "review": [],
+    "sha256": "c6a8d1da97120e844c67f5c529b9c9d0ede2650412998a42c5d40a442754f410"
+  },
+  "bytes": [
+    241458,
+    188750,
+    3932
+  ],
+  "description_edits": {
+    "after": 14,
+    "before": 14,
+    "improved": 2,
+    "n": 26,
+    "regressed": 2
+  },
+  "encoding": "o200k_base",
+  "erased": 204,
+  "example": 205,
+  "files_digest": "531e13b221041c2c6fd5559e3652c03bb451a1a36587bb81376887e2f89848e8",
+  "flips": {
+    "additionalProperties": 64,
+    "enum": 48,
+    "exclusiveMinimum": 6,
+    "maximum": 17,
+    "minItems": 9,
+    "minLength": 7,
+    "minimum": 34,
+    "pattern": 1,
+    "required": 324,
+    "type": 526
+  },
+  "full": 55173,
+  "index": 869,
+  "one_full": {
+    "max": 1883,
+    "median": 174,
+    "min": 45
+  },
+  "per_server": {
+    "context7": {
+      "affected": 0,
+      "count": 2,
+      "erased": 0,
+      "example": 2,
+      "full": 1211,
+      "index": 13,
+      "phase1": 2,
+      "phase2": 2,
+      "trim": 1211,
+      "version": "4.9.20",
+      "wire_tools": 1300,
+      "witness_tools": 2
+    },
+    "devtools": {
+      "affected": 0,
+      "count": 38,
+      "erased": 0,
+      "example": 38,
+      "full": 7934,
+      "index": 148,
+      "phase1": 34,
+      "phase2": 38,
+      "trim": 7934,
+      "version": "1.17.0",
+      "wire_tools": 8446,
+      "witness_tools": 38
+    },
+    "everything": {
+      "affected": 0,
+      "count": 23,
+      "erased": 0,
+      "example": 23,
+      "full": 3014,
+      "index": 119,
+      "phase1": 20,
+      "phase2": 23,
+      "trim": 3014,
+      "version": "2.5.1",
+      "wire_tools": 16524,
+      "witness_tools": 16
+    },
+    "excel": {
+      "affected": 0,
+      "count": 46,
+      "erased": 0,
+      "example": 46,
+      "full": 13286,
+      "index": 172,
+      "phase1": 36,
+      "phase2": 46,
+      "trim": 13286,
+      "version": "2.6.1",
+      "wire_tools": 16949,
+      "witness_tools": 46
+    },
+    "fetch": {
+      "affected": 0,
+      "count": 1,
+      "erased": 0,
+      "example": 1,
+      "full": 291,
+      "index": 6,
+      "phase1": 0,
+      "phase2": 1,
+      "trim": 291,
+      "version": "2026.12.25",
+      "wire_tools": 318,
+      "witness_tools": 1
+    },
+    "filesystem": {
+      "affected": 0,
+      "count": 18,
+      "erased": 0,
+      "example": 18,
+      "full": 3540,
+      "index": 66,
+      "phase1": 16,
+      "phase2": 18,
+      "trim": 3540,
+      "version": "2.6.0",
+      "wire_tools": 5030,
+      "witness_tools": 17
+    },
+    "git": {
+      "affected": 0,
+      "count": 15,
+      "erased": 0,
+      "example": 15,
+      "full": 1852,
+      "index": 56,
+      "phase1": 11,
+      "phase2": 15,
+      "trim": 1852,
+      "version": "2026.12.25",
+      "wire_tools": 2474,
+      "witness_tools": 15
+    },
+    "memory": {
+      "affected": 0,
+      "count": 9,
+      "erased": 0,
+      "example": 9,
+      "full": 1825,
+      "index": 37,
+      "phase1": 9,
+      "phase2": 9,
+      "trim": 1825,
+      "version": "2.2.4",
+      "wire_tools": 3460,
+      "witness_tools": 9
+    },
+    "notion": {
+      "affected": 24,
+      "count": 24,
+      "erased": 204,
+      "example": 24,
+      "full": 17163,
+      "index": 139,
+      "phase1": 8,
+      "phase2": 24,
+      "trim": 4952,
+      "version": "2.7.0",
+      "wire_tools": 17500,
+      "witness_tools": 23
+    },
+    "playwright": {
+      "affected": 0,
+      "count": 25,
+      "erased": 0,
+      "example": 25,
+      "full": 4073,
+      "index": 100,
+      "phase1": 23,
+      "phase2": 25,
+      "trim": 4073,
+      "version": "0.0.88",
+      "wire_tools": 4722,
+      "witness_tools": 25
+    },
+    "thinking": {
+      "affected": 0,
+      "count": 1,
+      "erased": 0,
+      "example": 1,
+      "full": 491,
+      "index": 8,
+      "phase1": 1,
+      "phase2": 1,
+      "trim": 491,
+      "version": "2.2.2",
+      "wire_tools": 622,
+      "witness_tools": 1
+    },
+    "time": {
+      "affected": 0,
+      "count": 3,
+      "erased": 0,
+      "example": 3,
+      "full": 515,
+      "index": 16,
+      "phase1": 2,
+      "phase2": 3,
+      "trim": 515,
+      "version": "2026.12.25",
+      "wire_tools": 988,
+      "witness_tools": 3
+    }
+  },
+  "phase1": 162,
+  "phase2": 205,
+  "protocols": {
+    "2025-11-25": 3,
+    "2026-07-28": 9
+  },
+  "routes": {
+    "en": {
+      "n": 24,
+      "top3": 22,
+      "top5": 23,
+      "unique_first": 18
+    },
+    "zh": {
+      "n": 24,
+      "top3": 10,
+      "top5": 10,
+      "unique_first": 6
+    }
+  },
+  "servers": 12,
+  "task_digest": "1e79fd00c444538d7b68f72412ca4b9e2e54a3cbdbf9b94551f23da4b97d1f30",
+  "tiktoken": "0.14.0",
+  "tools": 205,
+  "tools_by_rule": {
+    "additionalProperties": 64,
+    "enum": 34,
+    "exclusiveMinimum": 5,
+    "maximum": 13,
+    "minItems": 8,
+    "minLength": 6,
+    "minimum": 22,
+    "pattern": 1,
+    "required": 176,
+    "type": 190
+  },
+  "trials": 1036,
+  "trim": 42962,
+  "views_digest": "727c8e5b6bd1d164cfe070b134a68574e7b26f2ce8daa722897d439fde5a3b76",
+  "witness_tools": 196
+}

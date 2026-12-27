@@ -1,0 +1,30 @@
+{
+  "tool": "parcel_info",
+  "value": "Track a parcel and get the latest delivery time.",
+  "tests": [
+    {
+      "task": "Track latest delivery time",
+      "expected": "parcel_info"
+    },
+    {
+      "task": "Send a parcel now",
+      "expected": "dispatch"
+    },
+    {
+      "tool": "parcel_info",
+      "arguments": {
+        "id": "19",
+        "unit": "kg"
+      },
+      "valid": true
+    },
+    {
+      "tool": "parcel_info",
+      "arguments": {
+        "id": "19",
+        "unit": "lb"
+      },
+      "valid": false
+    }
+  ]
+}

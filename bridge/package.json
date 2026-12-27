@@ -1,0 +1,14 @@
+{
+  "name":"roamloop-local",
+  "mcpName":"io.github.roamloop/roamloop",
+  "repository":{"type":"git","url":"git+https://github.com/roamloop/roamloop.git","directory":"bridge"},
+  "version":"0.2.0",
+  "description":"Rehearse an interface change, carry a task, and check delivered work offline.",
+  "private":true,
+  "license":"Apache-2.0",
+  "type":"commonjs",
+  "engines":{"node":">=22"},
+  "bin":{"roamloop":"bin/roamloop.cjs"},
+  "scripts":{"test":"node --test test/*.test.cjs"},
+  "files":["server.json","bin","src","engine","tools","docs","examples","test","README.md","README.zh.md","NOTICE.md","LICENSE","NOTICE"]
+}

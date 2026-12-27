@@ -1,0 +1,69 @@
+{
+  "kit!bridge/test/work.test.cjs": [
+    "absolute-path:9c8885e078bce402404125df2a1a4e034495da284a1083c45864c06778e048f2",
+    "absolute-path:cd7ec01bb7c901f7e60ea1d942b198230c8a15a0dda4a1261ff724bdb5cbe506"
+  ],
+  "kit!bridge/tools/people.cjs": [
+    "absolute-path:979352d9a9c55c4f5601b51fe45c9dd6b6d40f017f14079fbc1701d37165b91f",
+    "absolute-path:f5bb27e593bad0df9f9e82629bda3b96a85e1a57f1ee658625a841586a5c983c"
+  ],
+  "kit!projects/A02/test_delivery.py": [
+    "credential:a5b582c6603620389569aa5c1848fe90b504d3fc537954a20fd2a657ae550fbc"
+  ],
+  "kit!shared/inspect_release.py": [
+    "absolute-path:6a7a0446bb23031b56a9f1cb56b5b5d0945532585508b3598b64b1745bfadc90",
+    "absolute-path:6a7a0446bb23031b56a9f1cb56b5b5d0945532585508b3598b64b1745bfadc90",
+    "contact:12c348f9f9f2c144a777f9362de291bedadc0f67b63cb41d33d97e2b162a9398",
+    "contact:12c348f9f9f2c144a777f9362de291bedadc0f67b63cb41d33d97e2b162a9398",
+    "contact:792673c4ed1fba2c84f005ba9383e9a03c09f465ea37c23c0ec128a6716737fd",
+    "contact:792673c4ed1fba2c84f005ba9383e9a03c09f465ea37c23c0ec128a6716737fd",
+    "credential:0ae403864420a5165918382afc1dd53f58e2ec66da4becc786d63f98b6fe40b4",
+    "credential:0ae403864420a5165918382afc1dd53f58e2ec66da4becc786d63f98b6fe40b4",
+    "credential:899d5038dcc870ed3f6de6558837f9f042a00c5bff83a3f1144a8e2cc2ccbf48",
+    "credential:899d5038dcc870ed3f6de6558837f9f042a00c5bff83a3f1144a8e2cc2ccbf48",
+    "credential:d3f5a9216fae28ce646ddf540d3302e6b4fdde5b7275848f52e797252a3a63b4",
+    "credential:d3f5a9216fae28ce646ddf540d3302e6b4fdde5b7275848f52e797252a3a63b4"
+  ],
+  "kit!shared/test_manual_retest.py": [
+    "credential:13b75e7efae0068330456d65531229c305434505c2eb452fb2b8734e6365f062"
+  ],
+  "kit!shared/test_model_port.py": [
+    "contact:cfa1efbc8de7b38053ec2c3a54fc661e151c443df98d519ebf30a3738ae6d645"
+  ],
+  "kit!shared/test_release.py": [
+    "absolute-path:0c055f3c9e03bdcc49c7049c331a1080d579e12d2770b4a0b5b5d047cbb22a21",
+    "absolute-path:0c055f3c9e03bdcc49c7049c331a1080d579e12d2770b4a0b5b5d047cbb22a21",
+    "absolute-path:9bdaefbc2da88ffe4c7add234028733c57c46f20a1f8acb3be1373ded985ce95",
+    "absolute-path:9bdaefbc2da88ffe4c7add234028733c57c46f20a1f8acb3be1373ded985ce95",
+    "absolute-path:d35c6378bbcc56013b1e7f6e17929432267ca3b5437269656a97640d4cb6ce14",
+    "absolute-path:d35c6378bbcc56013b1e7f6e17929432267ca3b5437269656a97640d4cb6ce14",
+    "absolute-path:e783b93f77867ffccd52b535c0174b662275ad2bb912710e2a8a731c1caebe8a",
+    "absolute-path:e783b93f77867ffccd52b535c0174b662275ad2bb912710e2a8a731c1caebe8a",
+    "contact:2b806aec0f0fd01d6005895825530827ef6fc98b0112cfb95d88668a5a9fa99b",
+    "contact:2b806aec0f0fd01d6005895825530827ef6fc98b0112cfb95d88668a5a9fa99b",
+    "contact:37cde5cdfce4dd7882483a8af3bd078a8690085958ecb168c210e1b575907720",
+    "contact:37cde5cdfce4dd7882483a8af3bd078a8690085958ecb168c210e1b575907720",
+    "contact:a2944876339bb5ceda54a0c98c2a6698e89197e929afa98f308757300756767a",
+    "contact:a2944876339bb5ceda54a0c98c2a6698e89197e929afa98f308757300756767a",
+    "credential:c089d00518ca871dcaf174e35b270e191a1ce1a2aaf3f12b0a8fe687085ccd2e",
+    "credential:c089d00518ca871dcaf174e35b270e191a1ce1a2aaf3f12b0a8fe687085ccd2e"
+  ],
+  "kit!shared/test_transport.py": [
+    "contact:76561fd5e9f3d4fae197f758df896a936a15003c143fd736d8df880a0f756008",
+    "contact:a289a8a603601d10baf965a087e72cbe284d694dc53867acff32b28a1cc3b201",
+    "credential:2625bdd4284a0a949762838b63f3d32e0f207c67ea7846d001d71cf4d4edb140",
+    "credential:5676cb10ab32fe6bb3166f7167923efc7e61e680e36e3a0ec461b5f7c90bcf59"
+  ],
+  "kit!studies/definitions/probe.py": [
+    "absolute-path:b79c6c977d1e54d3b90a7998acece4e643c87c5a2409719f28c2866179273478",
+    "absolute-path:d4514c0a516c5e26ac0b227cf5d8885ecff6fd17a1c2b34dc6cbc0e7f90269c4",
+    "absolute-path:d6b6cd516b91e068accb1c074e80c1f4b8d7bee073696f10afa2ad0e33c11089"
+  ],
+  "kit!studies/definitions/records/responses/full-forward.jsonl": [
+    "absolute-path:81110f2d0d70bc2d93350d19d0076ced5339db1bda36f51c8e1f902a263490e4"
+  ],
+  "kit!studies/definitions/report.html": [
+    "absolute-path:b5c1947ff9004968a4a7e07b219a467adf42382ad1235ada30cb81e1922176df",
+    "absolute-path:b5c1947ff9004968a4a7e07b219a467adf42382ad1235ada30cb81e1922176df"
+  ]
+}

@@ -1,0 +1,64 @@
+# Disabled template. See shared/CI.md before enabling in a reviewed source tree.
+name: Offline verification
+on:
+  workflow_dispatch:
+  # Optional after review on GitHub-hosted runners only
+  # pull_request:
+  # push:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Prepare public dependencies outside the checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n apt-get update -qq
+          sudo -n apt-get install -y --no-install-recommends poppler-utils openssl iproute2 util-linux
+          dpkg-query -W poppler-utils openssl iproute2 util-linux
+          root="$RUNNER_TEMP/offline-check"
+          mkdir -m 700 "$root" "$root/home" "$root/tmp" "$root/node"
+          python3 -I -m venv "$root/py"
+          "$root/py/bin/python3" -I -m pip --isolated --disable-pip-version-check install \
+            --no-cache-dir --only-binary=:all: --require-hashes -r shared/ci_deps/requirements.txt
+          "$root/py/bin/python3" -I -m pip --isolated --disable-pip-version-check check
+          cp shared/ci_deps/package{,-lock}.json "$root/node/"
+          cd "$root/node"
+          npm ci --ignore-scripts --no-audit --no-fund --cache "$root/npm"
+
+      - name: Run shared tests, packed CLI, both SDK clients and release checks on loopback
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/offline-check"
+          # The privileged shell only sets up the namespace and drops privilege.
+          # Pass PATH and Python library paths to the unprivileged child only.
+          # shellcheck disable=SC2016
+          sudo -n /usr/bin/unshare --net /bin/bash -euc '
+            PATH=/usr/sbin:/usr/bin:/sbin:/bin
+            ip link set lo up
+            exec /usr/bin/setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" \
+              --clear-groups --no-new-privs --bounding-set=-all \
+              /usr/bin/env -i PATH="$1" HOME="$2/home" TMPDIR="$2/tmp" LANG=C.UTF-8 \
+              LD_LIBRARY_PATH="$3" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 \
+              PIP_NO_INDEX=1 npm_config_offline=true npm_config_audit=false \
+              HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+              "$2/py/bin/python3" -B shared/maintain.py verify \
+                --sdk-python "$2/py/bin/python3" --sdk-node "$2/node"
+          ' -- "$root/py/bin:$PATH" "$root" "${LD_LIBRARY_PATH:-}"

@@ -1,0 +1,145 @@
+# Inert template. Configure branch protection, reviewers and runner access first.
+name: Manual retest
+on:
+  workflow_dispatch:
+    inputs:
+      study:
+        description: Choose one study
+        type: choice
+        options: [a02, a07, a07-schema, public]
+        default: a02
+        required: true
+      panel:
+        description: For public studies only. Leave six for other studies.
+        type: choice
+        options: [six, trap, long, relay]
+        default: six
+        required: true
+      cases:
+        description: First N complete cases, or full
+        type: string
+        default: '1'
+        required: true
+      live:
+        description: Allow paid cache misses after independent approval
+        type: boolean
+        default: false
+      confirmation:
+        description: Type APPROVE only for an authorized live run
+        type: string
+        default: ''
+      budget:
+        description: Cumulative ledger ceiling in the approved currency
+        type: string
+        default: '0'
+      max_calls:
+        description: Maximum new requests in this dispatch
+        type: string
+        default: '0'
+
+permissions:
+  contents: read
+
+env:
+  RETEST_PANEL: ${{ inputs.panel }}
+  RETEST_STUDY: ${{ inputs.study }}
+  RETEST_CASES: ${{ inputs.cases }}
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Reject unsafe requests before scheduling any private work
+        shell: bash
+        env:
+          PRIVATE_JOB: ${{ inputs.live || inputs.study == 'public' }}
+          ALLOWED: >-
+            ${{ github.event_name == 'workflow_dispatch' && github.event.repository.private &&
+                github.ref_protected && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+                github.run_attempt == '1' }}
+          LIVE: ${{ inputs.live }}
+          CONFIRM: ${{ inputs.confirmation }}
+          BUDGET: ${{ inputs.budget }}
+          MAX_CALLS: ${{ inputs.max_calls }}
+        run: |
+          set -euo pipefail
+          if [[ "$PRIVATE_JOB" == true && "$ALLOWED" != true ]]; then
+            echo 'Private runs require a fresh dispatch on the protected default branch of a private repository.'
+            exit 1
+          fi
+          if [[ "$LIVE" == true ]]; then
+            [[ "$CONFIRM" == APPROVE && "$MAX_CALLS" =~ ^[1-9][0-9]{0,2}$ &&
+               "$BUDGET" =~ ^(0|[1-9][0-9]{0,8})(\.[0-9]{1,6})?$ && "$BUDGET" =~ [1-9] ]] ||
+              { echo 'Live runs require explicit confirmation and positive limits.'; exit 1; }
+          fi
+      - if: ${{ !inputs.live && inputs.study != 'public' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: ${{ !inputs.live && inputs.study != 'public' && inputs.study != 'a02' }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Estimate synthetic tasks without a model or ledger
+        if: ${{ !inputs.live && inputs.study != 'public' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$RETEST_STUDY" != a02 ]]; then
+            sudo -n apt-get update -qq
+            sudo -n apt-get install -y --no-install-recommends poppler-utils
+          fi
+          python3 -EsB shared/manual_retest.py estimate
+
+  private:
+    needs: review
+    if: >-
+      ${{ (inputs.live || inputs.study == 'public') && github.event_name == 'workflow_dispatch' &&
+          github.event.repository.private && github.ref_protected && github.run_attempt == '1' &&
+          github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    environment: reviewed-retest
+    runs-on:
+      group: reviewed-retest
+      labels: [self-hosted, linux, x64]
+    concurrency:
+      group: reviewed-retest-ledger
+      cancel-in-progress: false
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Estimate the selected public panel from verified local captures
+        if: ${{ !inputs.live && inputs.study == 'public' }}
+        env:
+          RETEST_CAPTURE_DIR: ${{ secrets.RETEST_CAPTURE_DIR }}
+        run: python3 -EsB shared/manual_retest.py estimate
+      - name: Run within both approved ceilings and report aggregates only
+        if: ${{ inputs.live && inputs.confirmation == 'APPROVE' }}
+        env:
+          RETEST_LIVE: ${{ inputs.live }}
+          RETEST_CONFIRM: ${{ inputs.confirmation }}
+          RETEST_BUDGET: ${{ inputs.budget }}
+          RETEST_MAX_CALLS: ${{ inputs.max_calls }}
+          RETEST_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          RETEST_PRIVATE: ${{ github.event.repository.private }}
+          RETEST_CURRENCY: ${{ vars.RETEST_CURRENCY }}
+          RETEST_TOTAL_CAP: ${{ vars.RETEST_TOTAL_CAP }}
+          RETEST_CALL_CAP: ${{ vars.RETEST_CALL_CAP }}
+          RETEST_LEDGER_ID: ${{ vars.RETEST_LEDGER_ID }}
+          RETEST_TOKEN_FIELD: ${{ vars.RETEST_TOKEN_FIELD }}
+          RETEST_STATE_DIR: ${{ secrets.RETEST_STATE_DIR }}
+          RETEST_CAPTURE_DIR: ${{ inputs.study == 'public' && secrets.RETEST_CAPTURE_DIR || '' }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+          MODEL: ${{ secrets.MODEL }}
+          EXPECTED_MODEL: ${{ secrets.EXPECTED_MODEL }}
+          API_KEY: ${{ secrets.API_KEY }}
+          RETEST_PROXY: ${{ secrets.RETEST_PROXY }}
+        shell: bash
+        run: |
+          set +x
+          umask 077
+          python3 -EsB shared/manual_retest.py live

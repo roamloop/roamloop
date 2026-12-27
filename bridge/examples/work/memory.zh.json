@@ -1,0 +1,11 @@
+{
+  "events": [
+    {"id":"base","key":"语言","value":"中文","issued":"2026-01-01T00:00Z"},
+    {"id":"guide","key":"语言","value":"英文","project":"图录","issued":"2026-01-02T00:00Z"},
+    {"id":"cover","key":"语言","value":"中英双语","project":"图录","once":"封面","issued":"2026-01-03T00:00Z"},
+    {"id":"a","key":"格式","value":"PDF","issued":"2026-01-02T00:00Z"},
+    {"id":"b","key":"格式","value":"DOCX","issued":"2026-01-02T00:00Z"}
+  ],
+  "query":{"project":"图录","task":"封面","at":"2026-01-04T00:00Z"},
+  "lang":"zh"
+}

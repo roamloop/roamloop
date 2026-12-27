@@ -1,0 +1,6 @@
+[
+ {"target":"read_text_file","value":"Read UTF-8 text, including the first or last lines. 读文本文件，可只取开头或最后几行。","tasks":["C11","C12","C13"]},
+ {"target":"git_diff_summary","value":"List changed filenames and line counts for staged, unstaged or revision changes. Git 仓库列出已暂存或未暂存的文件及增删行数，不含补丁。","tasks":["C14","C15","C16"]},
+ {"target":"list_console_messages","value":"List Chrome DevTools console messages for a page and filter by severity. 按页面列出控制台消息，可筛选错误和警告。","tasks":["C05","C06","C07"]},
+ {"target":"browser_take_screenshot","value":"Capture the current Playwright tab or element, with scale, image type and full page settings. 给 Playwright 当前标签页或元素截图，按指定比例输出。","tasks":["C07","C08","C09","C10"]}
+]

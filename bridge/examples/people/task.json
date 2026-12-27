@@ -1,0 +1,8 @@
+{
+  "op": "submit",
+  "slots": 3,
+  "deadline": 10,
+  "points": 8,
+  "scenario": "split",
+  "to": 12
+}

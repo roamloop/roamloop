@@ -1,0 +1,93 @@
+<section id="shortlist">
+  <div class="pair">
+    <div class="lead">
+      <p class="eyebrow" id="remoteLabel"></p>
+      <h1 tabindex="-1" id="heading"></h1>
+      <p id="hook"></p>
+      <div class="toggleline">
+        <label><input type="checkbox" id="canSkip"><span id="skipText"></span></label>
+        <label><input type="checkbox" id="hasTarget"><span id="targetText"></span></label>
+      </div>
+      <div id="caseActions">
+        <a id="seePanels" href="#comparisons"></a>
+        <button type="button" id="catalogNow"></button>
+      </div>
+    </div>
+    <div class="receipt">
+      <div class="receipt-pickers">
+        <label><span id="who"></span><select id="proxyModel"></select></label>
+        <label><span id="which"></span><select id="trapCase"></select></label>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <blockquote id="request"></blockquote>
+        <ol id="shortOptions"></ol>
+        <div id="receiptEnd">
+          <strong id="outcome"></strong>
+          <p id="replyNote"></p>
+        </div>
+      </div>
+      <details id="wire">
+        <summary id="wireLabel"></summary>
+        <pre id="wireBody"></pre>
+      </details>
+    </div>
+  </div>
+  <div class="originNote"><span id="where"></span><a id="localJump" href="#local"></a></div>
+</section>
+<section id="comparisons">
+  <p class="eyebrow" id="fixedLabel"></p>
+  <h2 id="fixedTitle"></h2>
+  <p id="fixedIntro"></p>
+  <p id="abnormal"></p>
+  <div class="remoteBlock"><table id="trapScores" class="remoteGrid"></table></div>
+  <p id="fixedTakeaway"></p>
+  <details><summary id="trapDetails"></summary>
+    <div id="definitionText"></div>
+    <pre id="skipPrompt"></pre>
+  </details>
+</section>
+<section id="picked">
+  <p class="eyebrow" id="smallLabel"></p>
+  <h2 id="smallTitle"></h2>
+  <p id="smallIntro"></p>
+  <div class="costpick">
+    <label><span id="paramModelText"></span><select id="paramModel"></select></label>
+    <label><span id="paramCaseText"></span><select id="paramCase"></select></label>
+  </div>
+  <p id="paramQuestion"></p>
+  <p id="paramList"></p>
+  <div class="paramAnswers" id="paramAnswers"></div>
+  <p id="paramNote" aria-live="polite"></p>
+  <details id="paramDetails">
+    <summary id="paramReference"></summary>
+    <pre id="paramTruth"></pre>
+  </details>
+  <p id="sixScope"></p>
+  <div class="toggleline"><label><input type="checkbox" id="sameCases"><span id="sameLabel"></span></label></div>
+  <div class="remoteBlock"><table id="sixScores" class="remoteGrid"></table></div>
+  <p id="sixNote"></p>
+  <details>
+    <summary id="odd"></summary>
+    <div id="channel"></div>
+    <div class="remoteBlock"><table id="relayScores" class="remoteGrid"></table></div>
+    <p id="channelNote"></p>
+  </details>
+</section>
+<section id="bigger">
+  <p class="eyebrow" id="longLabel"></p>
+  <h2 id="longTitle"></h2>
+  <p id="longIntro"></p>
+  <div class="costpick">
+    <label><span id="longWho"></span><select id="longModel"></select></label>
+    <label><span id="longWhich"></span><select id="longCase"></select></label>
+  </div>
+  <div class="remoteBlock"><table id="longScores" class="remoteGrid"></table></div>
+  <p id="longFinding"></p>
+  <p class="note" id="longNote"></p>
+  <details>
+    <summary id="audit"></summary>
+    <div id="portNotes"></div>
+    <pre>python3 -IB studies/definitions/readout.py</pre>
+    <div class="act"><button id="dumpRemote"></button></div>
+  </details>
+</section>

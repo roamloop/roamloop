@@ -1,0 +1,13 @@
+{
+  "made_utc": "2026-12-26T06:56:19+00:00",
+  "ids": {
+    "old": "mlx-community/Qwen3-4B-4bit@4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "new": "mlx-community/Qwen3-4B-Instruct-2507-4bit@50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b"
+  },
+  "sha256": {
+    "tasks.json": "ee27111e536d669ffc85e790f793f567eb65475c7940da02ba6b4f4596d22db7",
+    "SKILL.md": "8ab83014be72b12e3ac1ab891442d0de9b2c39fe24477ba8bc60c39ec7073b16",
+    "short.md": "a6ccf7f9527bf47cffcfb800a309fb0b93bb2eb08f866bd3d3cd5c63e6cde8b6",
+    "DESIGN.md": "7d75c44613e730fd9afdf242848b14941d23f96b5f7d876d472ba04281b94d80"
+  }
+}

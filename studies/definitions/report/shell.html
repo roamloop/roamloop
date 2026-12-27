@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-%%HASH%%'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Replay a missing MCP tool across seven API routes. Compare 205 definitions, choices and reported cache hits, then test your own catalog locally.">
+<title>给 AI 看几个工具？ · 205 MCP tools</title>
+<style>%%CSS%%</style>
+</head>
+<body>
+<header class="frame">
+  <strong id="brand"><svg viewBox="0 0 42 32" width="42" height="32" aria-hidden="true"><path d="M5 27L19 5L34 26" stroke="#115b4d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M18 26H36" stroke="#b7502a" stroke-width="7" stroke-linecap="round"/><circle cx="19" cy="5" r="1.7" fill="#f9f7ef"/><circle cx="34" cy="26" r="1.7" fill="#f9f7ef"/></svg><span id="name"></span></strong>
+  <nav><button id="results" data-i="results" aria-pressed="true"></button><button id="try" data-i="own" aria-pressed="false"></button></nav>
+  <button id="lang">English</button>
+</header>
+<noscript>请在支持 JavaScript 的浏览器里打开。Open this file in a browser with JavaScript enabled.</noscript>
+<main class="frame" id="article">
+  %%COMPATIBLE%%
+  <section class="hero" id="local">
+    <div>
+      <p class="eyebrow" data-i="kicker"></p>
+      <h2 tabindex="-1" id="localheading" data-i="title"></h2>
+      <p id="deck" data-i="deck"></p>
+      <div class="act"><button class="primary" id="jump" data-i="read"></button><button id="start" data-i="test"></button></div>
+    </div>
+    <div class="graph">
+      <div class="row header"><strong data-i="way"></strong><strong data-i="metric"></strong></div>
+      <div id="bars"></div>
+      <p class="note" data-i="scope"></p>
+    </div>
+  </section>
+  <section id="trace">
+    <p class="eyebrow" data-i="trace"></p>
+    <h2 tabindex="-1" id="traceheading" data-i="traceTitle"></h2>
+    <div class="selectors">
+      <label><span data-i="item"></span><select id="question"></select></label>
+      <label><span data-i="langcase"></span><select id="qlang"></select></label>
+      <label><span data-i="order"></span><select id="order"></select></label>
+    </div>
+    <blockquote id="q"></blockquote>
+    <div id="expected"></div>
+    <div id="decision" aria-live="polite"></div>
+    <div class="compare">
+      <article><label><span data-i="first"></span><select id="left"></select></label><div id="leftbody"></div></article>
+      <article><label><span data-i="second"></span><select id="right"></select></label><div id="rightbody"></div></article>
+    </div>
+    <div class="row wrap controls"><div id="flip" aria-live="polite"></div><button id="next" data-i="next"></button></div>
+    <p class="note" data-i="receipt"></p>
+  </section>
+  <section class="ledger">
+    <p class="eyebrow" data-i="budget"></p>
+    <h2 data-i="priceTitle"></h2>
+    <p data-i="priceBody"></p>
+    <div class="budget-controls">
+      <div><label for="percent"><span id="preset-label" data-i="reuse"></span> <output id="reuseVal" for="percent"></output>
+        <input type="range" id="percent" min="0" max="100" value="100" step="0.01"></label>
+        <div class="preset" role="group" aria-labelledby="preset-label">
+          <button type="button" data-percent="0">0%</button>
+          <button type="button" data-percent="0.1">0.1%</button>
+          <button type="button" data-percent="1">1%</button>
+          <button type="button" data-percent="100">100%</button>
+        </div>
+      </div>
+      <label for="rate"><span data-i="rate"></span> <output id="rateVal" for="rate"></output>
+        <input type="range" id="rate" min="1" max="15" value="1" step="1"></label>
+    </div>
+    <div class="choice-cost">
+      <button id="show-total" aria-controls="costs" aria-pressed="false" type="button" data-i="totalTab"></button>
+      <button id="show-unit" aria-controls="costs" aria-pressed="true" type="button" data-i="matchTab"></button>
+    </div>
+    <table id="costs"></table>
+    <p id="resultnote" role="status"></p>
+    <p class="note" data-i="priceNote"></p>
+  </section>
+  <section id="extra">
+    <p class="eyebrow" data-i="follow"></p>
+    <h2 data-i="followTitle"></h2>
+    <p id="followbody"></p>
+    <button id="seeFollow" data-i="seeFollow"></button>
+  </section>
+  <section>
+    <p class="eyebrow" data-i="corpus"></p>
+    <h2 data-i="corpusTitle"></h2>
+    <p data-i="corpusText"></p>
+    <table id="servers"></table>
+    <p class="note" data-i="tokenNote"></p>
+    <div class="act"><button class="primary" id="bring" data-i="test"></button><button id="dump" data-i="download"></button></div>
+    <details id="method"><summary data-i="method"></summary><div id="methods"></div><pre>python3 -IB studies/definitions/replay.py</pre></details>
+  </section>
+</main>
+<main class="frame" id="bench" hidden>
+  <section>
+    <p class="eyebrow" data-i="testK"></p>
+    <h1 id="benchheading" tabindex="-1" data-i="testTitle"></h1>
+    <p data-i="testBody"></p>
+    <div class="act">
+      <input type="file" accept=".json,application/json" id="file" hidden>
+      <button id="pick" class="primary" data-i="load"></button><button id="reset" data-i="example"></button><button id="clear" data-i="clear"></button>
+    </div>
+    <details id="paste">
+      <summary data-i="paste"></summary>
+      <label for="text" data-i="json"></label>
+      <textarea id="text" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <button id="run" class="primary" data-i="check"></button>
+    </details>
+    <p id="error" role="alert"></p>
+    <div id="checked" hidden>
+      <div class="row wrap"><h2 id="kind"></h2><strong id="count"></strong></div>
+      <div id="savings"></div><p id="advice"></p>
+      <div class="act"><button id="exportMap" data-i="saveIndex"></button><button id="exportView" data-i="saveView"></button></div>
+      <div class="testrow">
+        <div>
+          <label><span data-i="select"></span><select id="tools"></select></label>
+          <div id="finding"></div>
+        </div>
+        <div id="trial">
+          <label for="args" data-i="arguments"></label>
+          <textarea id="args" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          <button class="primary" id="verify" data-i="validate"></button>
+          <p id="verified" role="status"></p>
+        </div>
+      </div>
+      <div id="examples"></div>
+    </div>
+    <details><summary data-i="how"></summary><div id="how"></div></details>
+  </section>
+</main>
+<footer class="frame row wrap"><span id="date"></span><a href="#brand" data-i="top"></a></footer>
+<script>%%JS%%</script>
+</body>
+</html>

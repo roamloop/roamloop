@@ -1,0 +1,71 @@
+{
+  "tools": [
+    {
+      "name": "parcel_info",
+      "description": "Parcel details",
+      "inputSchema": {
+        "type": "object",
+        "$defs": {
+          "label": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/key"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "g",
+              "kg"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "parcel_history",
+      "description": "Parcel details",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "dispatch",
+      "description": "Send a parcel now.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "count"
+        ]
+      }
+    }
+  ]
+}

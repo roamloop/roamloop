@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.roamloop/roamloop",
+  "title": "RoamLoop",
+  "description": "Check MCP tool catalogs, replay proposed calls and verify workbooks locally.",
+  "repository": {
+    "url": "https://github.com/roamloop/roamloop",
+    "source": "github",
+    "subfolder": "bridge"
+  },
+  "version": "0.2.0",
+  "websiteUrl": "https://roamloop.github.io",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "roamloop-local",
+      "version": "0.2.0",
+      "runtimeHint": "npx",
+      "packageArguments": [
+        {"type": "positional", "value": "mcp"}
+      ],
+      "transport": {"type": "stdio"}
+    }
+  ]
+}

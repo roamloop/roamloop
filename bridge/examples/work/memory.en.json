@@ -1,0 +1,12 @@
+{
+  "events": [
+    {"id":"base","key":"Output","value":"PDF","issued":"2026-01-01T08:00Z"},
+    {"id":"poster","key":"Output","value":"SVG","issued":"2026-01-02T08:00Z","project":"Exhibit","once":"poster"},
+    {"id":"temp","key":"Output","value":"PNG","issued":"2026-01-03T08:00Z","project":"Exhibit","until":"2026-01-05T08:00Z"},
+    {"id":"recalled","key":"Style","value":"blue","issued":"2026-01-01T08:00Z","revoked":"2026-01-04T08:00Z"},
+    {"id":"hint","key":"Pages","value":"12","issued":"2026-01-03T08:00Z","source":"suggestion"},
+    {"id":"internal","key":"Label","value":"Paper draft","issued":"2026-01-02T08:00Z","private":true}
+  ],
+  "query":{"project":"Exhibit","task":"guide","at":"2026-01-05T16:00+08:00"},
+  "lang":"en"
+}

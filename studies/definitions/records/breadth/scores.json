@@ -1,0 +1,75 @@
+{
+  "change": {
+    "gain": [
+      "C19/en/forward",
+      "C19/zh/forward",
+      "C20/en/forward",
+      "C21/zh/forward",
+      "C19/en/reverse",
+      "C19/zh/reverse",
+      "C20/en/reverse",
+      "C21/zh/reverse"
+    ],
+    "loss": [
+      "C07/en/forward",
+      "C14/en/forward",
+      "C07/en/reverse",
+      "C14/en/reverse"
+    ],
+    "net_by_task": {
+      "C01": 0,
+      "C02": 0,
+      "C03": 0,
+      "C04": 0,
+      "C05": 0,
+      "C06": 0,
+      "C07": -2,
+      "C08": 0,
+      "C09": 0,
+      "C10": 0,
+      "C11": 0,
+      "C12": 0,
+      "C13": 0,
+      "C14": -2,
+      "C15": 0,
+      "C16": 0,
+      "C17": 0,
+      "C18": 0,
+      "C19": 4,
+      "C20": 2,
+      "C21": 2,
+      "C22": 0,
+      "C23": 0,
+      "C24": 0
+    },
+    "task_counts": [
+      3,
+      19,
+      2
+    ]
+  },
+  "journals": {
+    "search-forward": "4cfca57d517f3269f07a06166d952414e74568e970919afaf578d1e621558817",
+    "search-reverse": "50dfd3ae8c65eebaec76de7e6b4bb9cb835cb67e78b48114e96d21f006c41448"
+  },
+  "selection_repeats": 94,
+  "totals": {
+    "all_tokens": 340676,
+    "in": 336956,
+    "limit": 0,
+    "match": 66,
+    "n": 96,
+    "offered": 90,
+    "out": 3720,
+    "selected": 78,
+    "stages": {
+      "absent": 6,
+      "arguments": 12,
+      "format": 2,
+      "match": 66,
+      "other": 10
+    },
+    "turns": 190,
+    "valid": 78
+  }
+}

@@ -1,0 +1,1162 @@
+{
+  "edits": [
+    {
+      "after": {
+        "passed": 5,
+        "rows": [
+          {
+            "leaders": [
+              "filesystem:mcp:list_directory_with_sizes"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "filesystem:mcp:list_directory_with_sizes"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "filesystem:mcp:read_text_file"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "filesystem:mcp:read_text_file"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "filesystem:mcp:get_file_info"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [],
+            "pass": false,
+            "ties": 0
+          }
+        ],
+        "scope": "A10 lexical ranking and declared input tests only",
+        "total": 6
+      },
+      "before": {
+        "passed": 5,
+        "rows": [
+          {
+            "leaders": [
+              "filesystem:mcp:list_directory_with_sizes"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "filesystem:mcp:list_directory_with_sizes"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "filesystem:mcp:read_text_file"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "filesystem:mcp:read_text_file"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "filesystem:mcp:get_file_info"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [],
+            "pass": false,
+            "ties": 0
+          }
+        ],
+        "scope": "A10 lexical ranking and declared input tests only",
+        "total": 6
+      },
+      "edit": "Read UTF-8 text, including the first or last lines. 读文本文件，可只取开头或最后几行。",
+      "improved": [],
+      "originalHash": "4710022df003aea3e2635805c54290be28e8d980324bcc3ec4baeca498c481d0",
+      "path": "/servers/filesystem/tools/1/description",
+      "regressed": [],
+      "target": "read_text_file",
+      "tasks": [
+        "C11",
+        "C12",
+        "C13"
+      ]
+    },
+    {
+      "after": {
+        "passed": 2,
+        "rows": [
+          {
+            "leaders": [
+              "git:mcp:git_diff_summary"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "git:mcp:git_diff_summary"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "filesystem:mcp:edit_file"
+            ],
+            "pass": false,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "git:mcp:git_diff_summary"
+            ],
+            "pass": false,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "git:mcp:git_show"
+            ],
+            "pass": false,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "git:mcp:git_diff_summary"
+            ],
+            "pass": false,
+            "ties": 1
+          }
+        ],
+        "scope": "A10 lexical ranking and declared input tests only",
+        "total": 6
+      },
+      "before": {
+        "passed": 2,
+        "rows": [
+          {
+            "leaders": [
+              "git:mcp:git_diff_summary"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "git:mcp:git_diff_summary"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "filesystem:mcp:edit_file"
+            ],
+            "pass": false,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "git:mcp:git_remote"
+            ],
+            "pass": false,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "git:mcp:git_show"
+            ],
+            "pass": false,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "git:mcp:git_diff_summary",
+              "git:mcp:git_branch",
+              "git:mcp:git_remote"
+            ],
+            "pass": false,
+            "ties": 3
+          }
+        ],
+        "scope": "A10 lexical ranking and declared input tests only",
+        "total": 6
+      },
+      "edit": "List changed filenames and line counts for staged, unstaged or revision changes. Git 仓库列出已暂存或未暂存的文件及增删行数，不含补丁。",
+      "improved": [],
+      "originalHash": "b26932542d5d2ca7855b83ad3646623a3439fe203e1556c6617c1019e813854d",
+      "path": "/servers/git/tools/4/description",
+      "regressed": [],
+      "target": "git_diff_summary",
+      "tasks": [
+        "C14",
+        "C15",
+        "C16"
+      ]
+    },
+    {
+      "after": {
+        "passed": 3,
+        "rows": [
+          {
+            "leaders": [
+              "devtools:mcp:list_console_messages"
+            ],
+            "pass": false,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "devtools:mcp:list_console_messages"
+            ],
+            "pass": false,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "devtools:mcp:list_console_messages"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "devtools:mcp:list_console_messages"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "devtools:mcp:take_screenshot"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "devtools:mcp:list_console_messages"
+            ],
+            "pass": false,
+            "ties": 1
+          }
+        ],
+        "scope": "A10 lexical ranking and declared input tests only",
+        "total": 6
+      },
+      "before": {
+        "passed": 3,
+        "rows": [
+          {
+            "leaders": [
+              "devtools:mcp:get_console_message"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "everything:mcp:get-header-params"
+            ],
+            "pass": false,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "devtools:mcp:list_console_messages"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "devtools:mcp:set_logpoints",
+              "devtools:mcp:take_snapshot"
+            ],
+            "pass": false,
+            "ties": 2
+          },
+          {
+            "leaders": [
+              "devtools:mcp:take_screenshot"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "devtools:mcp:get_devtools_comments",
+              "devtools:mcp:get_network_request",
+              "devtools:mcp:open_devtools"
+            ],
+            "pass": false,
+            "ties": 10
+          }
+        ],
+        "scope": "A10 lexical ranking and declared input tests only",
+        "total": 6
+      },
+      "edit": "List Chrome DevTools console messages for a page and filter by severity. 按页面列出控制台消息，可筛选错误和警告。",
+      "improved": [
+        4
+      ],
+      "originalHash": "4785fc3de6a1991772ff3175ff445fec9377dca71ddccd7888f6a8bb8e51c5c3",
+      "path": "/servers/devtools/tools/14/description",
+      "regressed": [
+        1
+      ],
+      "target": "list_console_messages",
+      "tasks": [
+        "C05",
+        "C06",
+        "C07"
+      ]
+    },
+    {
+      "after": {
+        "passed": 4,
+        "rows": [
+          {
+            "leaders": [
+              "playwright:mcp:browser_take_screenshot"
+            ],
+            "pass": false,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "devtools:mcp:get_devtools_comments",
+              "devtools:mcp:get_network_request",
+              "devtools:mcp:open_devtools"
+            ],
+            "pass": false,
+            "ties": 10
+          },
+          {
+            "leaders": [
+              "playwright:mcp:browser_take_screenshot"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "playwright:mcp:browser_take_screenshot"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "playwright:mcp:browser_tabs"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "playwright:mcp:browser_take_screenshot"
+            ],
+            "pass": false,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "playwright:mcp:browser_resize"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "playwright:mcp:browser_take_screenshot"
+            ],
+            "pass": false,
+            "ties": 1
+          }
+        ],
+        "scope": "A10 lexical ranking and declared input tests only",
+        "total": 8
+      },
+      "before": {
+        "passed": 4,
+        "rows": [
+          {
+            "leaders": [
+              "devtools:mcp:take_screenshot"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "devtools:mcp:get_devtools_comments",
+              "devtools:mcp:get_network_request",
+              "devtools:mcp:open_devtools"
+            ],
+            "pass": false,
+            "ties": 10
+          },
+          {
+            "leaders": [
+              "playwright:mcp:browser_take_screenshot"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "devtools:mcp:performance_start_trace",
+              "playwright:mcp:browser_run_code_unsafe",
+              "playwright:mcp:browser_click"
+            ],
+            "pass": false,
+            "ties": 3
+          },
+          {
+            "leaders": [
+              "playwright:mcp:browser_tabs"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "playwright:mcp:browser_run_code_unsafe"
+            ],
+            "pass": false,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "playwright:mcp:browser_resize"
+            ],
+            "pass": true,
+            "ties": 1
+          },
+          {
+            "leaders": [
+              "playwright:mcp:browser_run_code_unsafe"
+            ],
+            "pass": false,
+            "ties": 1
+          }
+        ],
+        "scope": "A10 lexical ranking and declared input tests only",
+        "total": 8
+      },
+      "edit": "Capture the current Playwright tab or element, with scale, image type and full page settings. 给 Playwright 当前标签页或元素截图，按指定比例输出。",
+      "improved": [
+        4
+      ],
+      "originalHash": "92081ee600e953b8fc452120a2c8c6b28c58c3eb30893eac78d0a8a07e546730",
+      "path": "/servers/playwright/tools/17/description",
+      "regressed": [
+        1
+      ],
+      "target": "browser_take_screenshot",
+      "tasks": [
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "caseId": "C01",
+      "cutTie": true,
+      "expected": "API-get-users",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "API-get-users",
+        "API-retrieve-a-page",
+        "API-list-data-source-templates",
+        "list_console_messages",
+        "list_network_requests"
+      ]
+    },
+    {
+      "caseId": "C01",
+      "cutTie": true,
+      "expected": "API-get-users",
+      "lang": "zh",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "API-get-users",
+        "API-get-user",
+        "API-list-data-source-templates",
+        "API-get-self",
+        "API-post-search"
+      ]
+    },
+    {
+      "caseId": "C02",
+      "cutTie": false,
+      "expected": "API-get-user",
+      "lang": "en",
+      "ranked": 4,
+      "ties": 2,
+      "top": [
+        "resolve-library-id",
+        "query-docs",
+        "get_devtools_comments",
+        "API-get-user",
+        "API-get-users"
+      ]
+    },
+    {
+      "caseId": "C02",
+      "cutTie": false,
+      "expected": "API-get-user",
+      "lang": "zh",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "API-get-user",
+        "API-get-users",
+        "resolve-library-id",
+        "query-docs",
+        "API-get-self"
+      ]
+    },
+    {
+      "caseId": "C03",
+      "cutTie": true,
+      "expected": "API-get-self",
+      "lang": "en",
+      "ranked": 3,
+      "ties": 2,
+      "top": [
+        "API-retrieve-page-markdown",
+        "API-update-page-markdown",
+        "API-get-self",
+        "git_show",
+        "API-get-users"
+      ]
+    },
+    {
+      "caseId": "C03",
+      "cutTie": true,
+      "expected": "API-get-self",
+      "lang": "zh",
+      "ranked": 1,
+      "ties": 24,
+      "top": [
+        "API-get-user",
+        "API-get-users",
+        "API-get-self",
+        "API-post-search",
+        "API-get-block-children"
+      ]
+    },
+    {
+      "caseId": "C04",
+      "cutTie": true,
+      "expected": "API-retrieve-page-markdown",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "API-retrieve-page-markdown",
+        "API-update-page-markdown",
+        "get_css_styles",
+        "API-post-page",
+        "select_page"
+      ]
+    },
+    {
+      "caseId": "C04",
+      "cutTie": true,
+      "expected": "API-retrieve-page-markdown",
+      "lang": "zh",
+      "ranked": 1,
+      "ties": 2,
+      "top": [
+        "API-retrieve-page-markdown",
+        "API-update-page-markdown",
+        "type_text",
+        "read_text_file",
+        "fetch"
+      ]
+    },
+    {
+      "caseId": "C05",
+      "cutTie": false,
+      "expected": "get_console_message",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "get_console_message",
+        "set_logpoints",
+        "get_devtools_comments",
+        "list_console_messages",
+        "get-annotated-message"
+      ]
+    },
+    {
+      "caseId": "C05",
+      "cutTie": true,
+      "expected": "get_console_message",
+      "lang": "zh",
+      "ranked": null,
+      "ties": 1,
+      "top": [
+        "get-header-params",
+        "resolve-library-id",
+        "query-docs",
+        "get_devtools_comments",
+        "get_network_request"
+      ]
+    },
+    {
+      "caseId": "C06",
+      "cutTie": false,
+      "expected": "list_console_messages",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "list_console_messages",
+        "set_logpoints",
+        "get_console_message",
+        "take_snapshot",
+        "browser_console_messages"
+      ]
+    },
+    {
+      "caseId": "C06",
+      "cutTie": true,
+      "expected": "list_console_messages",
+      "lang": "zh",
+      "ranked": null,
+      "ties": 2,
+      "top": [
+        "set_logpoints",
+        "take_snapshot",
+        "get_devtools_comments",
+        "get_network_request",
+        "open_devtools"
+      ]
+    },
+    {
+      "caseId": "C07",
+      "cutTie": false,
+      "expected": "take_screenshot",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "take_screenshot",
+        "take_snapshot",
+        "browser_take_screenshot",
+        "browser_snapshot",
+        "resize_page"
+      ]
+    },
+    {
+      "caseId": "C07",
+      "cutTie": true,
+      "expected": "take_screenshot",
+      "lang": "zh",
+      "ranked": null,
+      "ties": 10,
+      "top": [
+        "get_devtools_comments",
+        "get_network_request",
+        "open_devtools",
+        "performance_start_trace",
+        "resize_page"
+      ]
+    },
+    {
+      "caseId": "C08",
+      "cutTie": true,
+      "expected": "browser_take_screenshot",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "browser_take_screenshot",
+        "take_screenshot",
+        "take_snapshot",
+        "browser_snapshot",
+        "new_page"
+      ]
+    },
+    {
+      "caseId": "C08",
+      "cutTie": false,
+      "expected": "browser_take_screenshot",
+      "lang": "zh",
+      "ranked": null,
+      "ties": 3,
+      "top": [
+        "performance_start_trace",
+        "browser_run_code_unsafe",
+        "browser_click",
+        "take_screenshot"
+      ]
+    },
+    {
+      "caseId": "C09",
+      "cutTie": false,
+      "expected": "browser_tabs",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "browser_tabs",
+        "browser_close",
+        "browser_run_code_unsafe"
+      ]
+    },
+    {
+      "caseId": "C09",
+      "cutTie": false,
+      "expected": "browser_tabs",
+      "lang": "zh",
+      "ranked": null,
+      "ties": 1,
+      "top": [
+        "browser_run_code_unsafe"
+      ]
+    },
+    {
+      "caseId": "C10",
+      "cutTie": true,
+      "expected": "browser_resize",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "browser_resize",
+        "resize_page",
+        "browser_find",
+        "browser_run_code_unsafe",
+        "browser_take_screenshot"
+      ]
+    },
+    {
+      "caseId": "C10",
+      "cutTie": false,
+      "expected": "browser_resize",
+      "lang": "zh",
+      "ranked": null,
+      "ties": 1,
+      "top": [
+        "browser_run_code_unsafe"
+      ]
+    },
+    {
+      "caseId": "C11",
+      "cutTie": true,
+      "expected": "list_directory_with_sizes",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "list_directory_with_sizes",
+        "list_directory",
+        "list_workbooks",
+        "get-roots-list",
+        "read_file"
+      ]
+    },
+    {
+      "caseId": "C11",
+      "cutTie": false,
+      "expected": "list_directory_with_sizes",
+      "lang": "zh",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "list_directory_with_sizes",
+        "get-roots-list",
+        "list_workbooks",
+        "list_directory",
+        "list_allowed_directories"
+      ]
+    },
+    {
+      "caseId": "C12",
+      "cutTie": false,
+      "expected": "read_text_file",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "read_text_file",
+        "read_file",
+        "get-roots-list",
+        "browser_find",
+        "sequentialthinking"
+      ]
+    },
+    {
+      "caseId": "C12",
+      "cutTie": true,
+      "expected": "read_text_file",
+      "lang": "zh",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "read_text_file",
+        "browser_find",
+        "query-docs",
+        "get-resource-reference",
+        "find_cells"
+      ]
+    },
+    {
+      "caseId": "C13",
+      "cutTie": false,
+      "expected": "get_file_info",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "get_file_info",
+        "copy_file",
+        "fetch",
+        "get_current_time",
+        "get_time_ago"
+      ]
+    },
+    {
+      "caseId": "C13",
+      "cutTie": false,
+      "expected": "get_file_info",
+      "lang": "zh",
+      "ranked": null,
+      "ties": 0,
+      "top": []
+    },
+    {
+      "caseId": "C14",
+      "cutTie": true,
+      "expected": "git_diff_summary",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "git_diff_summary",
+        "git_diff_staged",
+        "git_log",
+        "git_diff_unstaged",
+        "set_logpoints"
+      ]
+    },
+    {
+      "caseId": "C14",
+      "cutTie": true,
+      "expected": "git_diff_summary",
+      "lang": "zh",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "git_diff_summary",
+        "get-roots-list",
+        "list_workbooks",
+        "edit_file",
+        "list_directory"
+      ]
+    },
+    {
+      "caseId": "C15",
+      "cutTie": false,
+      "expected": "git_diff_unstaged",
+      "lang": "en",
+      "ranked": null,
+      "ties": 1,
+      "top": [
+        "edit_file",
+        "trigger-resource-update"
+      ]
+    },
+    {
+      "caseId": "C15",
+      "cutTie": true,
+      "expected": "git_diff_unstaged",
+      "lang": "zh",
+      "ranked": 2,
+      "ties": 1,
+      "top": [
+        "git_remote",
+        "git_status",
+        "git_diff_unstaged",
+        "git_diff_staged",
+        "git_diff"
+      ]
+    },
+    {
+      "caseId": "C16",
+      "cutTie": false,
+      "expected": "git_log",
+      "lang": "en",
+      "ranked": 2,
+      "ties": 1,
+      "top": [
+        "git_show",
+        "git_diff",
+        "git_log",
+        "git_commit",
+        "git_remote"
+      ]
+    },
+    {
+      "caseId": "C16",
+      "cutTie": true,
+      "expected": "git_log",
+      "lang": "zh",
+      "ranked": null,
+      "ties": 3,
+      "top": [
+        "git_diff_summary",
+        "git_branch",
+        "git_remote",
+        "git_status",
+        "git_diff_unstaged"
+      ]
+    },
+    {
+      "caseId": "C17",
+      "cutTie": false,
+      "expected": "read_range",
+      "lang": "en",
+      "ranked": 3,
+      "ties": 2,
+      "top": [
+        "import_csv",
+        "write_range",
+        "read_range",
+        "sort_range",
+        "trace_formula"
+      ]
+    },
+    {
+      "caseId": "C17",
+      "cutTie": false,
+      "expected": "read_range",
+      "lang": "zh",
+      "ranked": null,
+      "ties": 0,
+      "top": []
+    },
+    {
+      "caseId": "C18",
+      "cutTie": false,
+      "expected": "find_cells",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "find_cells",
+        "search_files",
+        "search_nodes",
+        "replace_cells",
+        "merge_cells"
+      ]
+    },
+    {
+      "caseId": "C18",
+      "cutTie": false,
+      "expected": "find_cells",
+      "lang": "zh",
+      "ranked": null,
+      "ties": 0,
+      "top": []
+    },
+    {
+      "caseId": "C19",
+      "cutTie": false,
+      "expected": "describe_sheet",
+      "lang": "en",
+      "ranked": 3,
+      "ties": 1,
+      "top": [
+        "copy_sheet",
+        "directory_tree",
+        "describe_sheet",
+        "create_sheet",
+        "rename_sheet"
+      ]
+    },
+    {
+      "caseId": "C19",
+      "cutTie": false,
+      "expected": "describe_sheet",
+      "lang": "zh",
+      "ranked": null,
+      "ties": 0,
+      "top": []
+    },
+    {
+      "caseId": "C20",
+      "cutTie": false,
+      "expected": "open_nodes",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "open_nodes",
+        "delete_relations",
+        "read_graph",
+        "search_nodes",
+        "delete_entities"
+      ]
+    },
+    {
+      "caseId": "C20",
+      "cutTie": false,
+      "expected": "open_nodes",
+      "lang": "zh",
+      "ranked": null,
+      "ties": 0,
+      "top": []
+    },
+    {
+      "caseId": "C21",
+      "cutTie": false,
+      "expected": "search_nodes",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "search_nodes",
+        "read_graph",
+        "open_nodes",
+        "browser_find",
+        "search_files"
+      ]
+    },
+    {
+      "caseId": "C21",
+      "cutTie": false,
+      "expected": "search_nodes",
+      "lang": "zh",
+      "ranked": null,
+      "ties": 2,
+      "top": [
+        "query-docs",
+        "read_text_file",
+        "read_multiple_files",
+        "sequentialthinking",
+        "add_slicer"
+      ]
+    },
+    {
+      "caseId": "C22",
+      "cutTie": true,
+      "expected": "get_time_ago",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "get_time_ago",
+        "get_current_time",
+        "convert_time",
+        "query-docs",
+        "performance_analyze_custom_track"
+      ]
+    },
+    {
+      "caseId": "C22",
+      "cutTie": false,
+      "expected": "get_time_ago",
+      "lang": "zh",
+      "ranked": 1,
+      "ties": 2,
+      "top": [
+        "get_current_time",
+        "get_time_ago",
+        "convert_time"
+      ]
+    },
+    {
+      "caseId": "C23",
+      "cutTie": true,
+      "expected": "get-annotated-message",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "get-annotated-message",
+        "trigger-elicitation-request-async",
+        "trigger-url-elicitation",
+        "resolve-library-id",
+        "trigger-log-messages"
+      ]
+    },
+    {
+      "caseId": "C23",
+      "cutTie": false,
+      "expected": "get-annotated-message",
+      "lang": "zh",
+      "ranked": null,
+      "ties": 0,
+      "top": []
+    },
+    {
+      "caseId": "C24",
+      "cutTie": true,
+      "expected": "query-docs",
+      "lang": "en",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "query-docs",
+        "resolve-library-id",
+        "delete_relations",
+        "API-post-search",
+        "set_table"
+      ]
+    },
+    {
+      "caseId": "C24",
+      "cutTie": true,
+      "expected": "query-docs",
+      "lang": "zh",
+      "ranked": 1,
+      "ties": 1,
+      "top": [
+        "query-docs",
+        "resolve-library-id",
+        "performance_start_trace",
+        "API-post-search",
+        "set_table"
+      ]
+    }
+  ]
+}

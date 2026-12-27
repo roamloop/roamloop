@@ -1,0 +1,40 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "delete_sheet",
+        "description": "Delete one worksheet.",
+        "annotations": {"readOnlyHint": false, "destructiveHint": true},
+        "inputSchema": {"type": "object"}
+      },
+      {
+        "name": "copy_sheet",
+        "description": "Copy the selected worksheet.",
+        "inputSchema": {"type": "object"}
+      },
+      {
+        "name": "move_sheet",
+        "description": "Move the selected worksheet.",
+        "inputSchema": {"type": "object"}
+      },
+      {
+        "name": "read_sheet",
+        "description": "Inspect the structure of a worksheet.",
+        "annotations": {"readOnlyHint": true},
+        "inputSchema": {
+          "type": "object",
+          "$defs": {
+            "Legacy": {"type": "string"},
+            "Sheet": {"type": "string", "minLength": 1}
+          },
+          "properties": {
+            "sheet": {"$ref": "#/$defs/Sheet"},
+            "limit": {"type": "integer", "minimum": 1}
+          }
+        }
+      }
+    ]
+  }
+}

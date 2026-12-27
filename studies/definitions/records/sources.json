@@ -1,0 +1,122 @@
+[
+  {
+    "key": "context7",
+    "package": "@upstash/context7-mcp",
+    "version": "4.9.20",
+    "protocol": "2026-07-28",
+    "pages": 1,
+    "bytes": 5905,
+    "sha256": "c16dac79765cea5ad2277edd648c361195051a1ccd66d77444fec2aa7d29e217",
+    "count": 2
+  },
+  {
+    "key": "devtools",
+    "package": "chrome-devtools-mcp",
+    "version": "1.17.0",
+    "protocol": "2025-11-25",
+    "pages": 1,
+    "bytes": 38302,
+    "sha256": "93545dfd3aa156445dd4a7362e2672fd5a13423153b7a72be790cafa1d120d55",
+    "count": 38
+  },
+  {
+    "key": "everything",
+    "package": "@modelcontextprotocol/server-everything",
+    "version": "2.5.1",
+    "protocol": "2026-07-28",
+    "pages": 1,
+    "bytes": 39341,
+    "sha256": "7128e55fd30ba6510c6705c477ddd56603c7e04d5910084c245c0c56bd708d8d",
+    "count": 23
+  },
+  {
+    "key": "excel",
+    "package": "excel-mcp-server",
+    "version": "2.6.1",
+    "protocol": "2026-07-28",
+    "pages": 1,
+    "bytes": 68690,
+    "sha256": "80203b869ae02dd6f58c3b79f3966cb546d215e4f3b188ed6ffbd525597f9936",
+    "count": 46
+  },
+  {
+    "key": "fetch",
+    "package": "mcp-server-fetch",
+    "version": "2026.12.25",
+    "protocol": "2026-07-28",
+    "pages": 1,
+    "bytes": 1434,
+    "sha256": "cb817c4da0eda676f5718c915e3777afba040799445e7460445d2eb86990fcbf",
+    "count": 1
+  },
+  {
+    "key": "filesystem",
+    "package": "@modelcontextprotocol/server-filesystem",
+    "version": "2.6.0",
+    "protocol": "2026-07-28",
+    "pages": 1,
+    "bytes": 22768,
+    "sha256": "dddc74969ffda0579d805c3f21ddf217971f57b62612c4314bfe576cff464dd6",
+    "count": 18
+  },
+  {
+    "key": "git",
+    "package": "mcp-server-git",
+    "version": "2026.12.25",
+    "protocol": "2026-07-28",
+    "pages": 1,
+    "bytes": 10613,
+    "sha256": "b9b0729017ceb3484c538199d65d8cca65d9133662f1d9d9d921810097652a47",
+    "count": 15
+  },
+  {
+    "key": "memory",
+    "package": "@modelcontextprotocol/server-memory",
+    "version": "2.2.4",
+    "protocol": "2026-07-28",
+    "pages": 1,
+    "bytes": 15740,
+    "sha256": "41f1057238187fb1c5cc01600089a120de8373eefd29bd1b16b4699f38f571f6",
+    "count": 9
+  },
+  {
+    "key": "notion",
+    "package": "@notionhq/notion-mcp-server",
+    "version": "2.7.0",
+    "protocol": "2025-11-25",
+    "pages": 1,
+    "bytes": 76225,
+    "sha256": "0a84228fa295c7e49d233d09d7fabfb1a03ef14c7b47312e9e88c099f62e61ae",
+    "count": 24
+  },
+  {
+    "key": "playwright",
+    "package": "@playwright/mcp",
+    "version": "0.0.88",
+    "protocol": "2025-11-25",
+    "pages": 1,
+    "bytes": 21867,
+    "sha256": "81274d9d5b92abe85f474eb2e5df954b6194de3634da0e4548b581a741be910c",
+    "count": 25
+  },
+  {
+    "key": "thinking",
+    "package": "@modelcontextprotocol/server-sequential-thinking",
+    "version": "2.2.2",
+    "protocol": "2026-07-28",
+    "pages": 1,
+    "bytes": 2811,
+    "sha256": "70710355a97e137026e9e1c1685d9843ecfaeb55e6a0c00e94e1b19d4617c457",
+    "count": 1
+  },
+  {
+    "key": "time",
+    "package": "mcp-server-time",
+    "version": "2026.12.25",
+    "protocol": "2026-07-28",
+    "pages": 1,
+    "bytes": 4071,
+    "sha256": "2e8682f666d95a8ec87ed46784d04986fcaf282768e33f5c0ce28af77261cf6e",
+    "count": 3
+  }
+]

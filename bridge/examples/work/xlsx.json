@@ -1,0 +1,7 @@
+{
+  "originalFile":"original.xlsx",
+  "editedFile":"correct.xlsx",
+  "rule":{"address":"城市标准!C6","before":450,"after":500},
+  "amounts":[0,480,500,520],
+  "lang":"zh"
+}

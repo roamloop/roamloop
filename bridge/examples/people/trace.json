@@ -1,0 +1,43 @@
+{
+  "batch": {
+    "schema_version": "1.0",
+    "project_id": "B05",
+    "task_id": "export",
+    "version": 1,
+    "sessions": [
+      {
+        "session_id": "000000000000000000000002",
+        "participant_id": "000000000000000000000002",
+        "group": "A",
+        "evidence_kind": "simulation",
+        "first_use": true,
+        "first_obstacle": "format",
+        "outcome": "abandoned",
+        "elapsed_ms": 18300,
+        "events": [
+          { "action": "export", "at_ms": 2200 },
+          { "action": "save", "at_ms": 6500 }
+        ],
+        "reported": "format"
+      },
+      {
+        "session_id": "000000000000000000000006",
+        "participant_id": "000000000000000000000006",
+        "group": "B",
+        "evidence_kind": "simulation",
+        "first_use": true,
+        "first_obstacle": "none",
+        "outcome": "completed",
+        "elapsed_ms": 12400,
+        "events": [
+          { "action": "more", "at_ms": 1800 },
+          { "action": "export", "at_ms": 4300 },
+          { "action": "csv", "at_ms": 7500 },
+          { "action": "save", "at_ms": 12400 }
+        ],
+        "reported": "none"
+      }
+    ],
+    "withdrawn": []
+  }
+}
