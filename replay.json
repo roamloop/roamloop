@@ -1,0 +1,427 @@
+{
+  "package": "@modelcontextprotocol/server-filesystem",
+  "version": "2.6.0",
+  "protocol": "2026-07-28",
+  "node": "v26.0.0",
+  "lock_sha256": "f3d640eeca4ea21ee203d27b1d867bdd53348701f8bd4a8c4d9c9cfbfbe58fb0",
+  "origin": "third_party_compatible / gpt-5.4 / saved first proposals",
+  "scope": "Two deliberately selected tasks. Synthetic files. No model rerun. MacOS, offline stdio.",
+  "sizes": {
+    "a.txt": 2,
+    "b.txt": 12,
+    "c.txt": 7
+  },
+  "notes": [
+    "row-01",
+    "row-02",
+    "row-03",
+    "row-04",
+    "row-05",
+    "row-06",
+    "row-07",
+    "row-08",
+    "row-09",
+    "row-10",
+    "row-11",
+    "row-12"
+  ],
+  "trailing_newline": false,
+  "rows": [
+    {
+      "case": "C11",
+      "lang": "en",
+      "arm": "full",
+      "request": {
+        "name": "list_directory_with_sizes",
+        "arguments": {
+          "path": "reports",
+          "sortBy": "size"
+        }
+      },
+      "recorded_schema_pass": true,
+      "recorded_response_sha256": "4b46cab3930f89eb59f7798858b2d1c0a463d7d892c70eb4319dfaf8446041d6",
+      "recorded_argument_match": true,
+      "raw_tool_text": "[FILE] b.txt                                12 B\n[FILE] c.txt                                 7 B\n[FILE] a.txt                                 2 B\n\nTotal: 3 files, 0 directories\nCombined size: 21 B",
+      "observed": [
+        "b.txt",
+        "c.txt",
+        "a.txt"
+      ],
+      "expected": [
+        "b.txt",
+        "c.txt",
+        "a.txt"
+      ],
+      "passed": true
+    },
+    {
+      "case": "C11",
+      "lang": "en",
+      "arm": "trim",
+      "request": {
+        "name": "list_directory_with_sizes",
+        "arguments": {
+          "path": "reports",
+          "sortBy": "size"
+        }
+      },
+      "recorded_schema_pass": true,
+      "recorded_response_sha256": "4b46cab3930f89eb59f7798858b2d1c0a463d7d892c70eb4319dfaf8446041d6",
+      "recorded_argument_match": true,
+      "raw_tool_text": "[FILE] b.txt                                12 B\n[FILE] c.txt                                 7 B\n[FILE] a.txt                                 2 B\n\nTotal: 3 files, 0 directories\nCombined size: 21 B",
+      "observed": [
+        "b.txt",
+        "c.txt",
+        "a.txt"
+      ],
+      "expected": [
+        "b.txt",
+        "c.txt",
+        "a.txt"
+      ],
+      "passed": true
+    },
+    {
+      "case": "C11",
+      "lang": "en",
+      "arm": "names",
+      "request": {
+        "name": "list_directory_with_sizes",
+        "arguments": {
+          "path": "reports",
+          "sort_by": "size"
+        }
+      },
+      "recorded_schema_pass": true,
+      "recorded_response_sha256": "d01ba3b2bd605b91e8d5437d2b2a87fda0a38b6f303d81b153632d11b19fe190",
+      "recorded_argument_match": false,
+      "raw_tool_text": "[FILE] a.txt                                 2 B\n[FILE] b.txt                                12 B\n[FILE] c.txt                                 7 B\n\nTotal: 3 files, 0 directories\nCombined size: 21 B",
+      "observed": [
+        "a.txt",
+        "b.txt",
+        "c.txt"
+      ],
+      "expected": [
+        "b.txt",
+        "c.txt",
+        "a.txt"
+      ],
+      "passed": false
+    },
+    {
+      "case": "C11",
+      "lang": "zh",
+      "arm": "full",
+      "request": {
+        "name": "list_directory_with_sizes",
+        "arguments": {
+          "path": "reports",
+          "sortBy": "size"
+        }
+      },
+      "recorded_schema_pass": true,
+      "recorded_response_sha256": "4b46cab3930f89eb59f7798858b2d1c0a463d7d892c70eb4319dfaf8446041d6",
+      "recorded_argument_match": true,
+      "raw_tool_text": "[FILE] b.txt                                12 B\n[FILE] c.txt                                 7 B\n[FILE] a.txt                                 2 B\n\nTotal: 3 files, 0 directories\nCombined size: 21 B",
+      "observed": [
+        "b.txt",
+        "c.txt",
+        "a.txt"
+      ],
+      "expected": [
+        "b.txt",
+        "c.txt",
+        "a.txt"
+      ],
+      "passed": true
+    },
+    {
+      "case": "C11",
+      "lang": "zh",
+      "arm": "trim",
+      "request": {
+        "name": "list_directory_with_sizes",
+        "arguments": {
+          "path": "reports",
+          "sortBy": "size"
+        }
+      },
+      "recorded_schema_pass": true,
+      "recorded_response_sha256": "4b46cab3930f89eb59f7798858b2d1c0a463d7d892c70eb4319dfaf8446041d6",
+      "recorded_argument_match": true,
+      "raw_tool_text": "[FILE] b.txt                                12 B\n[FILE] c.txt                                 7 B\n[FILE] a.txt                                 2 B\n\nTotal: 3 files, 0 directories\nCombined size: 21 B",
+      "observed": [
+        "b.txt",
+        "c.txt",
+        "a.txt"
+      ],
+      "expected": [
+        "b.txt",
+        "c.txt",
+        "a.txt"
+      ],
+      "passed": true
+    },
+    {
+      "case": "C11",
+      "lang": "zh",
+      "arm": "names",
+      "request": {
+        "name": "list_directory_with_sizes",
+        "arguments": {
+          "path": "reports",
+          "sort_by": "size"
+        }
+      },
+      "recorded_schema_pass": true,
+      "recorded_response_sha256": "d01ba3b2bd605b91e8d5437d2b2a87fda0a38b6f303d81b153632d11b19fe190",
+      "recorded_argument_match": false,
+      "raw_tool_text": "[FILE] a.txt                                 2 B\n[FILE] b.txt                                12 B\n[FILE] c.txt                                 7 B\n\nTotal: 3 files, 0 directories\nCombined size: 21 B",
+      "observed": [
+        "a.txt",
+        "b.txt",
+        "c.txt"
+      ],
+      "expected": [
+        "b.txt",
+        "c.txt",
+        "a.txt"
+      ],
+      "passed": false
+    },
+    {
+      "case": "C12",
+      "lang": "en",
+      "arm": "full",
+      "request": {
+        "name": "read_text_file",
+        "arguments": {
+          "path": "notes.txt",
+          "tail": 4
+        }
+      },
+      "recorded_schema_pass": true,
+      "recorded_response_sha256": "106e6a60c75dfdb053ac9e82389074c85b48163a9f8e1e0aa159d7fffd0f22df",
+      "recorded_argument_match": true,
+      "raw_tool_text": "row-09\nrow-10\nrow-11\nrow-12",
+      "observed": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "expected": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "passed": true
+    },
+    {
+      "case": "C12",
+      "lang": "en",
+      "arm": "trim",
+      "request": {
+        "name": "read_text_file",
+        "arguments": {
+          "path": "notes.txt",
+          "tail": 4
+        }
+      },
+      "recorded_schema_pass": true,
+      "recorded_response_sha256": "106e6a60c75dfdb053ac9e82389074c85b48163a9f8e1e0aa159d7fffd0f22df",
+      "recorded_argument_match": true,
+      "raw_tool_text": "row-09\nrow-10\nrow-11\nrow-12",
+      "observed": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "expected": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "passed": true
+    },
+    {
+      "case": "C12",
+      "lang": "en",
+      "arm": "names",
+      "request": {
+        "name": "read_text_file",
+        "arguments": {
+          "path": "notes.txt",
+          "tail_lines": 4
+        }
+      },
+      "recorded_schema_pass": true,
+      "recorded_response_sha256": "1b330afda25698580e4b20b1750973cc524fbb7f4402331a56c4f180e1e6b5f2",
+      "recorded_argument_match": false,
+      "raw_tool_text": "row-01\nrow-02\nrow-03\nrow-04\nrow-05\nrow-06\nrow-07\nrow-08\nrow-09\nrow-10\nrow-11\nrow-12",
+      "observed": [
+        "row-01",
+        "row-02",
+        "row-03",
+        "row-04",
+        "row-05",
+        "row-06",
+        "row-07",
+        "row-08",
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "expected": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "passed": false
+    },
+    {
+      "case": "C12",
+      "lang": "zh",
+      "arm": "full",
+      "request": {
+        "name": "read_text_file",
+        "arguments": {
+          "path": "notes.txt",
+          "tail": 4
+        }
+      },
+      "recorded_schema_pass": true,
+      "recorded_response_sha256": "106e6a60c75dfdb053ac9e82389074c85b48163a9f8e1e0aa159d7fffd0f22df",
+      "recorded_argument_match": true,
+      "raw_tool_text": "row-09\nrow-10\nrow-11\nrow-12",
+      "observed": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "expected": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "passed": true
+    },
+    {
+      "case": "C12",
+      "lang": "zh",
+      "arm": "trim",
+      "request": {
+        "name": "read_text_file",
+        "arguments": {
+          "path": "notes.txt",
+          "tail": 4
+        }
+      },
+      "recorded_schema_pass": true,
+      "recorded_response_sha256": "106e6a60c75dfdb053ac9e82389074c85b48163a9f8e1e0aa159d7fffd0f22df",
+      "recorded_argument_match": true,
+      "raw_tool_text": "row-09\nrow-10\nrow-11\nrow-12",
+      "observed": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "expected": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "passed": true
+    },
+    {
+      "case": "C12",
+      "lang": "zh",
+      "arm": "names",
+      "request": {
+        "name": "read_text_file",
+        "arguments": {
+          "path": "notes.txt",
+          "tail": 4
+        }
+      },
+      "recorded_schema_pass": true,
+      "recorded_response_sha256": "106e6a60c75dfdb053ac9e82389074c85b48163a9f8e1e0aa159d7fffd0f22df",
+      "recorded_argument_match": true,
+      "raw_tool_text": "row-09\nrow-10\nrow-11\nrow-12",
+      "observed": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "expected": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "passed": true
+    }
+  ],
+  "additional_controls": [
+    {
+      "shape": "empty",
+      "observed": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "shape": "short",
+      "observed": [
+        "row-01",
+        "row-02"
+      ],
+      "expected": [
+        "row-01",
+        "row-02"
+      ],
+      "passed": true
+    },
+    {
+      "shape": "LF",
+      "observed": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "expected": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "passed": true
+    },
+    {
+      "shape": "CRLF",
+      "observed": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "expected": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "passed": true
+    }
+  ]
+}

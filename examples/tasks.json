@@ -1,0 +1,4 @@
+[
+  {"id":"last-lines", "rule":"tail", "n":2, "source":["first","second","third"]},
+  {"id":"by-size", "rule":"largestFirst", "bytes":{"apple":1,"pear":3,"kiwi":2}}
+]

@@ -1,0 +1,11 @@
+{
+  "name": "@roamloop/cli",
+  "version": "0.1.0",
+  "description": "Carry project rules across agents, inspect skill conflicts and replay tool regressions offline.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {"node": ">=22"},
+  "bin": {"roamloop": "cli.mjs"},
+  "files": ["cli.mjs", "lib", "check", "examples", "test", "harness.mjs", "replay.json", "skills", ".claude-plugin", ".codex-plugin", "NOTICE"],
+  "scripts": {"test":"node --test"}
+}
