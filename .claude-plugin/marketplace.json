@@ -18,7 +18,7 @@
     {
       "name": "hardware-anything",
       "description": "Make local cameras, microphones, USB serial/ESP32, Feetech servos, and LAN SCPI instruments agent-native with endpoint-enforced safety.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source": {
         "source": "github",
         "repo": "roamloop/hardware-anything",
