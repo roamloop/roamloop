@@ -1,0 +1,32 @@
+{
+  ucp: {version: ucp.version, status: ucp.status},
+  messages: messages,
+  result: {
+    messages: result.messages,
+    products: not_null(result.products, result.product && [result.product])[*].{
+      product: id,
+      title: title,
+      choices: options,
+      selected: selected,
+      messages: messages,
+      offers: variants[*].{
+        variant: id,
+        title: title,
+        options: options,
+        inputs: inputs,
+        messages: messages,
+        seller_id: seller.id,
+        seller: seller.url,
+        domain: seller.domain,
+        amount_minor: price.amount,
+        currency: price.currency,
+        unit: quantity_unit,
+        requires: requires,
+        available: availability.available,
+        status: availability.status,
+        product_page: url
+      }
+    },
+    pagination: result.pagination
+  }
+}

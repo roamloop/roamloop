@@ -1,0 +1,73 @@
+diff --git a/.changeset/one-currency-range.md b/.changeset/one-currency-range.md
+new file mode 100644
+index 0000000..4621402
+--- /dev/null
++++ b/.changeset/one-currency-range.md
+@@ -0,0 +1,5 @@
++---
++'@shopify/ucp-cli': patch
++---
++
++Catalog `--view :summary` returns null for `price_min` and `price_max` when the price bounds do not share a currency. Use the per-product amount and currency for mixed results.
+diff --git a/skills/ucp/views/catalog.summary.jmespath b/skills/ucp/views/catalog.summary.jmespath
+index 2ce2c89..5440901 100644
+--- a/skills/ucp/views/catalog.summary.jmespath
++++ b/skills/ucp/views/catalog.summary.jmespath
+@@ -1,9 +1,13 @@
++let $currency = result.products[0].price_range.min.currency in
++let $uniform = $currency && !(result.products[?
++  price_range.min.currency != $currency || price_range.max.currency != $currency
++]) in
+ {
+   ucp: {version: ucp.version, status: ucp.status},
+   result: {
+     count: length(result.products),
+     sellers: result.products[*].variants[0].seller.url | [?@] | sort(@),
+-    price_min: min(result.products[*].price_range.min.amount),
+-    price_max: max(result.products[*].price_range.max.amount)
++    price_min: ($uniform && min(result.products[*].price_range.min.amount)) || `null`,
++    price_max: ($uniform && max(result.products[*].price_range.max.amount)) || `null`
+   }
+ }
+diff --git a/src/cli/views.test.ts b/src/cli/views.test.ts
+index 05c7764..a9868fe 100644
+--- a/src/cli/views.test.ts
++++ b/src/cli/views.test.ts
+@@ -143,6 +143,37 @@ describe('skills/ucp/views/*.jmespath — package-local view artifacts', () => {
+       })
+     })
+ 
++    it('does not compute a range across different currencies', async () => {
++      const view = await resolveView({ raw: ':summary', capability: 'catalog' })
++      const product = (amount: number, currency: string) => {
++        const price = { amount, currency }
++        return { price_range: { min: price, max: price }, variants: [{ id: 'v' }] }
++      }
++      const usd = product(1200, 'USD')
++      const jpy = product(900, 'JPY')
++      for (const products of [
++        [usd, jpy],
++        [jpy, usd],
++      ]) {
++        const out = applyView({ ucp: UCP, result: { products } }, view)
++        expect(out).toMatchObject({
++          result: { count: 2, sellers: [], price_min: null, price_max: null },
++        })
++      }
++    })
++
++    it('checks both range bounds and retains a zero price in one currency', async () => {
++      const view = await resolveView({ raw: ':summary', capability: 'catalog' })
++      const min = { amount: 0, currency: 'USD' }
++      const summary = (currency: string) => {
++        const max = { amount: 1200, currency }
++        const products = [{ price_range: { min, max }, variants: [{ id: 'v' }] }]
++        return applyView({ ucp: UCP, result: { products } }, view)
++      }
++      expect(summary('USD')).toMatchObject({ result: { price_min: 0, price_max: 1200 } })
++      expect(summary('EUR')).toMatchObject({ result: { price_min: null, price_max: null } })
++    })
++
+     it('compacts missing seller.url (single-merchant responses come back as empty list)', async () => {
+       const view = await resolveView({ raw: `@${VIEWS}/catalog.summary.jmespath` })
+       const envelope = {

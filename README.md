@@ -1,6 +1,8 @@
 # RoamLoop
 
-[简体中文](README.zh-CN.md) · [Try the checker](https://roamloop.github.io/check/?lang=en) · [Bring a case](CONTRIBUTING.md) · [Releases](https://github.com/roamloop/roamloop/releases)
+[简体中文](README.zh-CN.md) · [**UCP Per-Offer Quotes**](ucp-offers/README.md) · [Try the checker](https://roamloop.github.io/check/?lang=en) · [Bring a case](CONTRIBUTING.md) · [Releases](https://github.com/roamloop/roamloop/releases)
+
+**Which of the 5 available Size S shirts is Navy Bay?** None of them. Switching only `S` → `M` finds the exact color at \$148 USD. On a public US keyboard search, `@shopify/ucp-cli@0.9.1` `:summary` also mixes EUR cents (`3032`) with MMK minor units (`29400000`). Try our per-variant JMESPath view & exact option matcher in [`ucp-offers/`](ucp-offers/README.md) (upstream bug filed at [Shopify/ucp-cli#83](https://github.com/Shopify/ucp-cli/issues/83)).
 
 **One result. The wrong city.** Store ΟΣΛΟ first and ΒΟΛΟΣ second. Both contain the exact letters ΟΣ. Ask Memory MCP 2.2.4 for the first match. It returns ΒΟΛΟΣ. With the limit removed it still skips ΟΣΛΟ.
 

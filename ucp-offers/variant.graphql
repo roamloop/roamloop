@@ -1,0 +1,22 @@
+# Merchant-side lookup. Supply the shop's own Admin IDs, never a global catalog ID.
+query QuoteVariant($variant: ID!, $location: ID!, $country: CountryCode!) {
+  productVariant(id: $variant) {
+    id
+    sku
+    displayName
+    selectedOptions { name value }
+    inventoryPolicy
+    contextualPricing(context: { country: $country }) {
+      price { amount currencyCode }
+    }
+    inventoryItem {
+      tracked
+      duplicateSkuCount
+      inventoryLevel(locationId: $location) {
+        isActive
+        quantities(names: ["available"]) { name quantity }
+        updatedAt
+      }
+    }
+  }
+}
