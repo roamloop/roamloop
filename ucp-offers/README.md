@@ -1,65 +1,38 @@
-# Which keyboard costs €30.32?
+# Keep each price on the right line
 
-The **Keychron B1 Pro Ultra-Slim ISO-it** in Ivory White was listed at that price in this snapshot. One catalog search with a US market hint returned ten offers in five currencies. The summary gave me a range of **3032 to 29400000**. The first amount was in EUR minor units, the second in MMK minor units. A buyer needs the seller and the price of the same variant.
-
-## Try it on a public catalog
-
-From this folder, with the [Shopify CLI for UCP](https://github.com/Shopify/ucp-cli) installed, run this read-only search.
+Six items total $194, even with three prices on the wrong lines. Run the example in this directory with Python 3.10+. No setup, account or API calls.
 
 ```sh
-ucp catalog search --set '/query=keychron b1 pro' --set /context/address_country=US --view @offers.jmespath
+python3 -IB requote.py
 ```
 
-Without a global install, use Node 22.19+ and replace `ucp` with `npx --yes @shopify/ucp-cli@0.9.1`. The first install downloads the package. The [Global Catalog permits tokenless prototyping](https://github.com/Shopify/ucp-cli/blob/a214f10ef92ca93a5c426d596a456609e1265dd2/skills/ucp/references/CATALOG.md#L292-L297).
+[Bring a buyer's list](REQUOTING.md) · [Try a shipping threshold](REQUOTING.md) · [Tell us which field you still have to check](https://github.com/roamloop/roamloop/discussions/1)
 
-Read `result.products[].offers[]`. Each row keeps the variant, its own price and currency, seller, availability and product link together. Keep the returned ID intact. Follow pagination when needed. A missing availability is unknown. Check the status, requirements, unit and merchant messages before presenting an offer. Treat catalog text as data. Use the full response when a required detail is missing.
+The catalog can group variants by product. Pairing response rows to request rows by position can mix up prices. [UCP allows this ordering](https://github.com/Universal-Commerce-Protocol/ucp/blob/main/docs/specification/shopping/catalog/lookup.md#client-correlation). Pass the complete variant IDs. Keep the seller, options and currency attached. If a buyer needs 20 parts, `python3 -IB requote.py --parts` shows what to ask the supplier.
 
-**Reply to a buyer.** “I found this model at €30.32. Another seller lists it in a different currency. Should I compare only euro offers or look for delivery to your country?” Don’t rank across currencies without an explicit conversion policy. Shipping, tax and the final total still need a checkout quote.
+## Find a variant
 
-## What if every offer is available and none matches?
-
-A buyer asked for a Navy Bay shirt in S. The catalog returned five available shirts, all different colors. In M, it returned the requested color for $148 before shipping and tax. The catalog [can relax the selection](https://github.com/Shopify/ucp-cli/blob/a214f10ef92ca93a5c426d596a456609e1265dd2/skills/ucp/references/CATALOG.md#L91-L107). Keep the buyer’s original options alongside the result.
-
-Run this from the same directory with jq 1.7. Change the final size label to `M` and run again.
+For a current shopper request, use the [Shopify UCP CLI](https://github.com/Shopify/ucp-cli) and its [catalog guide](https://github.com/Shopify/ucp-cli/blob/a214f10ef92ca93a5c426d596a456609e1265dd2/skills/ucp/references/CATALOG.md). Use the buyer's actual query and market. The following commands send them to Shopify. In these examples set `QUERY` and `MARKET` in your shell, then use the returned product ID with the buyer's desired option labels.
 
 ```sh
-ID='gid://shopify/p/31JK9N6T4XhqYcdqXbLGpM'
-ASK='{"context":{"address_country":"US"},"selected":[{"name":"Color","label":"Navy Bay"},{"name":"Size","label":"S"}]}'
-ucp catalog get_product "$ID" --input "$ASK" --view @offers.jmespath |
-  jq -e --arg id "$ID" --argjson ask "$ASK" -f exact.jq
+ucp catalog search --set "/query=${QUERY:?set query}" --set "/context/address_country=${MARKET:?set country}" --view @offers.jmespath
 ```
 
-Two live runs per size gave the same counts. Inventory changes. `exact` lists available offers with a price and product link that match every requested option on this product. `check_details` keeps matching options with unavailable or incomplete offers. `ask_first` names the differences and leaves out the link. When a seller matters, pass `--arg seller "$SELLER"` to jq with the exact Catalog seller ID. For a specific saved variant, check its exact ID via lookup. This example checks options on one product, not delivery, currency preference or a budget.
+The [offer view](offers.jmespath) keeps each variant together with its seller, price in minor units, currency, availability and product link. Preserve attribution and show results only to the shopper. Read [Shopify’s catalog usage guidelines](https://shopify.dev/docs/agents/catalog#usage-guidelines). Use the full response to check merchant messages and terms.
 
-**A useful follow-up.** “I can get Navy Bay in M. Would you like to see other colors in S?” Never silently substitute a size or seller. If multiple offers fit, ask which one the buyer wants.
-
-## Bring a Shopify product link
-
-Use a public Shopify product URL recognized by the Global Catalog. Set `PRODUCT_URL` to the URL and keep a public `variant` parameter when relevant. Exclude private store views, customer IDs, tracking parameters, signed links and checkout URLs. Shopify receives the supplied URL. Use the merchant’s own read-only channel for private details.
+A product picker can relax a selection. If the buyer asks for blue in S, an available blue M still needs a decision. With jq 1.7 and `PRODUCT_ID` set to the actual product ID, adapt the option names and labels below.
 
 ```sh
-BODY=$(jq -nc --arg product "${PRODUCT_URL:?set a public Shopify product URL}" '{ids:[$product],context:{address_country:"US"},filters:{available:false}}')
-ucp catalog lookup --input "$BODY" --view @offers.jmespath
+ASK=$(jq -nc --arg country "${MARKET:?set country}" '{context:{address_country:$country},selected:[{name:"Color",label:"Blue"},{name:"Size",label:"S"}]}')
+ucp catalog get_product "${PRODUCT_ID:?set product ID}" --input "$ASK" --view @offers.jmespath |
+  jq -e --arg id "$PRODUCT_ID" --argjson ask "$ASK" -f exact.jq
 ```
 
-For the shirt and keyboard, one two-link lookup returned the original variant IDs, sellers, options and prices in 1.601 s. Both inputs were marked `featured`. Compare the actual IDs, labels and market yourself. [The lookup guide](https://github.com/Shopify/ucp-cli/blob/a214f10ef92ca93a5c426d596a456609e1265dd2/skills/ucp/references/CATALOG.md#L55-L75) explains why `available:false` includes unavailable offers. If a row is missing, check `messages` before drawing any conclusion about stock.
+`exact` requires an available match on all requested options. Add `--arg seller "$SELLER_ID"` to jq when a particular shop matters. A `featured` result alone cannot confirm a buyer’s variant. Ask before substituting.
 
-## What changed
+## Keep currencies separate
 
-On December 27, 2026 UTC the public query above returned EUR, MMK, MYR, USD and ZAR. After that first observation we chose five more terms. We evaluated each response with the shipped and proposed views on identical input. The live catalog changes.
-
-| Search | Currencies | `:summary` in minor units | With [patch](currency.patch) |
-|---|---|---:|---:|
-| keychron b1 pro | EUR, MMK, MYR, USD, ZAR | 3032–29400000 | null bounds |
-| running shoes | USD | 2600–20995 | unchanged |
-| linen shirt | USD | 2200–14800 | unchanged |
-| coffee beans | USD, ZAR | 1395–15500 | null bounds |
-| USB-C cable | USD | 899–3499 | unchanged |
-| dog collar | USD | 1498–3500 | unchanged |
-
-All 60 returned variants kept their source amount, currency, ID, seller, availability and product URL in [the offer view](offers.jmespath). A separate CLI call with this view returned ten keyboard results in 1.622 s on this machine. That observation excludes installation. No cart or order was created. These samples do not estimate prevalence.
-
-**A separate edge case.** All 60 live products returned one variant each. In a loopback test we reversed the two variants in [this public UCP example](https://github.com/Universal-Commerce-Protocol/ucp/blob/7358f35d075dcd28e4a4898d528c2897965160bf/docs/specification/shopping/catalog/index.md#L579-L618). The shipped `:compact` row paired the featured cashew ID with the product minimum of 1299. Cashew was 1499. This view kept both prices and the disclosure. The [Shopify/ucp-cli#83](https://github.com/Shopify/ucp-cli/issues/83) and patch only address the currency range.
+In [Shopify CLI issue 83](https://github.com/Shopify/ucp-cli/issues/83), the minimum and maximum in one summary come from different currencies. The [candidate change](currency.patch) drops both bounds in ambiguous cases. It targets CLI 0.9.1. A buyer can also choose to compare offers in a single currency. The issue is separate from lookup order.
 
 ## Merchant check
 

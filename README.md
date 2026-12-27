@@ -2,7 +2,17 @@
 
 [简体中文](README.zh-CN.md) · [**UCP Per-Offer Quotes**](ucp-offers/README.md) · [Try the checker](https://roamloop.github.io/check/?lang=en) · [Bring a case](CONTRIBUTING.md) · [Releases](https://github.com/roamloop/roamloop/releases)
 
-**Which of the 5 available Size S shirts is Navy Bay?** None of them. Switching only `S` → `M` finds the exact color at $148 USD. On a public US keyboard search, `@shopify/ucp-cli@0.9.1` `:summary` also mixes EUR cents (`3032`) with MMK minor units (`29400000`). Try our per-variant JMESPath view & exact option matcher in [`ucp-offers/`](ucp-offers/README.md) (upstream bug filed at [Shopify/ucp-cli#83](https://github.com/Shopify/ucp-cli/issues/83)).
+**The quote still adds up to $194. Which three prices are wrong?**
+
+Run this from the checkout with Python 3.10+. No account or network needed.
+
+```sh
+python3 -IB ucp-offers/requote.py
+```
+
+[Match the price to each item](ucp-offers/REQUOTING.md) · [How a $1 price increase saves $3.50](ucp-offers/REQUOTING.md) · [Bring a field you couldn't resolve](https://github.com/roamloop/roamloop/discussions/1)
+
+## Other tool replays
 
 **One result. The wrong city.** Store ΟΣΛΟ first and ΒΟΛΟΣ second. Both contain the exact letters ΟΣ. Ask Memory MCP 2.2.4 for the first match. It returns ΒΟΛΟΣ. With the limit removed it still skips ΟΣΛΟ.
 
@@ -88,6 +98,8 @@ work=$(mktemp -d) && (
 Default targets are `CLAUDE.md`, `AGENTS.md`, `.cursor/rules/roamloop.mdc` and `MEMORY.md`. Optional `GEMINI.md` needs `--hosts gemini`. A written file does not prove the host loaded it. Start a new session and verify the effect there.
 
 ## For agents and maintainers
+
+For the project-rules skill in Claude Code 2.1.275+, use `/plugin install roamloop --marketplace roamloop/roamloop`. The quote examples above run directly from the source checkout.
 
 [Agent Skill](skills/roamloop/SKILL.md) · [MCP bridge](bridge/README.md) · [205-tool catalog study](studies/definitions/COMPATIBLE.md) · [Machine index](llms.txt). The older bridge has a separate binary. From this source tree use `node bridge/bin/roamloop.cjs mcp` for stdio and `node cli.mjs` for the CLI above.
 

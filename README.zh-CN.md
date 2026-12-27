@@ -2,7 +2,17 @@
 
 [English](README.md) · [**UCP 逐规格精准报价**](ucp-offers/README.md) · [浏览器直接复跑](https://roamloop.github.io/check/?lang=zh) · [如何贡献一条用例](CONTRIBUTING.md) · [发行版](https://github.com/roamloop/roamloop/releases)
 
-**5 件有货的 S 码衬衫里，哪件是 Navy Bay？** 一件也没有——只改尺码 `S` → `M`，同款同色命中 1 件（$148 USD）。公开美区搜索键盘时，官方 `@shopify/ucp-cli@0.9.1` 的 `:summary` 还将 3032 欧分与 29,400,000 缅元最小单位混成一个价格区间（已提交上游 [Shopify/ucp-cli#83](https://github.com/Shopify/ucp-cli/issues/83)）。直接试跑逐规格视图与精确选项筛选：[`ucp-offers/`](ucp-offers/README.md)。
+**两份报价单合计都是 194 美元。哪三行填错了价？**
+
+在仓库根目录用 Python 3.10 或更高版本运行。内置示例无需联网。
+
+```sh
+python3 -IB ucp-offers/requote.py
+```
+
+[换成自己的选品单](ucp-offers/REQUOTING.md) · [单价涨 1 美元，为什么反而少付 3.50 美元](ucp-offers/REQUOTING.md) · [还缺哪个字段](https://github.com/roamloop/roamloop/discussions/1)
+
+## 其他工具实测
 
 **只要第一条，为什么返回了第二座城市？** 先存入 ΟΣΛΟ（奥斯陆），再存入 ΒΟΛΟΣ（沃洛斯）。两者都含 ΟΣ，Memory MCP 2.2.4 却跳过第一条。去掉条数限制也一样。
 
@@ -75,3 +85,5 @@ work=$(mktemp -d) && (
 ```
 
 人读输出可加 `--lang zh`，机器读取用 `--json`。完整测试 `node --test test/*.test.mjs`。[Skill](skills/roamloop/SKILL.md) · [MCP 接入](bridge/README.zh.md) · [205 工具研究](studies/definitions/COMPATIBLE.md) · [Apache-2.0](LICENSE)
+
+在 Claude Code 2.1.275 及以上版本，可用 `/plugin install roamloop --marketplace roamloop/roamloop` 安装项目规则技能。上面的报价脚本直接从仓库运行。
