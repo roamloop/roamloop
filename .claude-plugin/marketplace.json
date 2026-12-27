@@ -1,0 +1,29 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "roamloop",
+  "owner": {
+    "name": "RoamLoop Maintainers",
+    "email": "maintainers@roamloop.org"
+  },
+  "metadata": {
+    "description": "Agent-native physical hardware runtime (Hardware-Anything) and portable multi-agent rule passport, Skill x-ray, and offline regression verifier (RoamLoop CLI)."
+  },
+  "plugins": [
+    {
+      "name": "roamloop",
+      "description": "Portable revocable project rules across Claude Code/Codex/Cursor/OpenClaw, plain-language Skill & MCP diagnostics, and offline regression verification.",
+      "version": "0.1.0",
+      "source": "./"
+    },
+    {
+      "name": "hardware-anything",
+      "description": "Make local cameras, microphones, USB serial/ESP32, Feetech servos, and LAN SCPI instruments agent-native with endpoint-enforced safety.",
+      "version": "0.2.0",
+      "source": {
+        "source": "github",
+        "repo": "roamloop/hardware-anything",
+        "ref": "main"
+      }
+    }
+  ]
+}

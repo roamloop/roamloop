@@ -2,6 +2,15 @@
   "name": "@roamloop/cli",
   "version": "0.1.0",
   "description": "Carry project rules across agents, inspect skill conflicts and replay tool regressions offline.",
+  "homepage": "https://roamloop.github.io/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/roamloop/roamloop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/roamloop/roamloop/issues"
+  },
+  "keywords": ["ai-agents", "claude-code", "codex", "cursor", "openclaw", "mcp", "agent-skills", "cli"],
   "type": "module",
   "license": "Apache-2.0",
   "engines": {"node": ">=22"},

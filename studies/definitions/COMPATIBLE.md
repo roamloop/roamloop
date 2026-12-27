@@ -75,7 +75,7 @@ On Astra the shorter catalog used 73,266 fewer input tokens but reported 104,060
 
 ## How to interpret an API route
 
-**Source: `third_party_compatible` throughout.** RunAPI returned model IDs in its responses. The original four routes and the mini follow-up are kept alongside the later Astra, Neon and Opus observations. The API cannot independently authenticate which weights or service produced the text. The local study is labeled `local_weights`.
+**Source: `third_party_compatible` throughout.** The compatible gateway returned model IDs in its responses. The original four routes and the mini follow-up are kept alongside the later Astra, Neon and Opus observations. The API cannot independently authenticate which weights or service produced the text. The local study is labeled `local_weights`.
 
 - Every call requested JSON text with no native tools array. In the six-way panel, 100 Opus and 91 Sonnet replies still had native-call fields. Another 31 and 37 respectively hit the output limit. In the missing-target panel, 34/36 and 32/36 ended in a cutoff or other finish state. The table describes these observed routes. It cannot rank the underlying models.
 - The DeepSeek route reported 177 input tokens across all four C19 shortlist messages. A follow-up concatenated the same two messages in one user turn. At requested output caps of 144 and 512 tokens, respectively, 34/36 and 36/36 replies came back, with 8 and 0 cutoffs. Only the latter run has all positions. Message structure, time and effective output budget may all matter.

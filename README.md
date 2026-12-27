@@ -71,7 +71,21 @@ Use the exact same engine in your browser with zero uploads at **[roamloop.githu
 
 ## Agent Skill & Plugins
 
-Ships with an AAIF-compliant [`skills/roamloop/SKILL.md`](skills/roamloop/SKILL.md), validated [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), and [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json).
+Install as an Agent Skill across Claude Code, Codex, Cursor, OpenClaw, and Gemini CLI:
+
+```sh
+npx skills add roamloop/roamloop
+```
+
+Or install both `@roamloop/cli` and `hardware-anything` in Claude Code via the plugin marketplace:
+
+```text
+/plugin marketplace add roamloop/roamloop
+/plugin install roamloop@roamloop
+/plugin install hardware-anything@roamloop
+```
+
+Ships with an AAIF-compliant [`skills/roamloop/SKILL.md`](skills/roamloop/SKILL.md), validated [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json), and [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json).
 
 ---
 
