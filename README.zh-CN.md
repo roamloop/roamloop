@@ -2,7 +2,7 @@
 
 [English](README.md) · [**UCP 逐规格精准报价**](ucp-offers/README.md) · [浏览器直接复跑](https://roamloop.github.io/check/?lang=zh) · [如何贡献一条用例](CONTRIBUTING.md) · [发行版](https://github.com/roamloop/roamloop/releases)
 
-**5 件有货的 S 码衬衫里，哪件是 Navy Bay？** 一件也没有——只改尺码 `S` → `M`，同款同色命中 1 件（\$148 USD）。公开美区搜索键盘时，官方 `@shopify/ucp-cli@0.9.1` 的 `:summary` 还将 3032 欧分与 29,400,000 缅元最小单位混成一个价格区间（已提交上游 [Shopify/ucp-cli#83](https://github.com/Shopify/ucp-cli/issues/83)）。直接试跑逐规格视图与精确选项筛选：[`ucp-offers/`](ucp-offers/README.md)。
+**5 件有货的 S 码衬衫里，哪件是 Navy Bay？** 一件也没有——只改尺码 `S` → `M`，同款同色命中 1 件（$148 USD）。公开美区搜索键盘时，官方 `@shopify/ucp-cli@0.9.1` 的 `:summary` 还将 3032 欧分与 29,400,000 缅元最小单位混成一个价格区间（已提交上游 [Shopify/ucp-cli#83](https://github.com/Shopify/ucp-cli/issues/83)）。直接试跑逐规格视图与精确选项筛选：[`ucp-offers/`](ucp-offers/README.md)。
 
 **只要第一条，为什么返回了第二座城市？** 先存入 ΟΣΛΟ（奥斯陆），再存入 ΒΟΛΟΣ（沃洛斯）。两者都含 ΟΣ，Memory MCP 2.2.4 却跳过第一条。去掉条数限制也一样。
 
