@@ -17,11 +17,11 @@
     {
       "name": "hardware-anything",
       "description": "Inspect host sensors and compare simulated moves over MCP.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "source": {
         "source": "github",
         "repo": "roamloop/hardware-anything",
-        "ref": "main"
+        "ref": "v0.3.1"
       }
     }
   ]
