@@ -1,6 +1,10 @@
 # RoamLoop CLI (`@roamloop/cli`)
 
-**English** · [简体中文](README.zh-CN.md) · [Offline Browser Verifier](https://roamloop.github.io/check/) · [Hardware-Anything](https://github.com/roamloop/hardware-anything)
+**English** · [简体中文](README.zh-CN.md) · [Offline Browser Verifier](https://roamloop.github.io/check/) · [Releases](https://github.com/roamloop/roamloop/releases) · [Hardware-Anything](https://github.com/roamloop/hardware-anything)
+
+<p align="center">
+  <img src="assets/hero.svg" alt="RoamLoop CLI architecture" width="920">
+</p>
 
 **Carry portable project rules across Claude Code, Codex, Cursor, and OpenClaw — inspect skill conflicts in plain language — turn silent tool failures into repeatable CI checks.**
 
@@ -9,6 +13,15 @@ Zero runtime dependencies. Zero daemon processes. Zero telemetry. Requires Node.
 ---
 
 ## Try it in 10 seconds
+
+Run directly from GitHub with zero clone and zero setup (Node.js 22+):
+
+```sh
+npx --yes github:roamloop/roamloop verify
+npx --yes github:roamloop/roamloop passport preview
+```
+
+Or clone to run the full suite (`xray`, `verify`, `passport`, and tests):
 
 ```sh
 git clone https://github.com/roamloop/roamloop.git
