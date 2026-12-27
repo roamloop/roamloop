@@ -1,0 +1,50 @@
+[
+  {
+    "id": "same_totals_different_boxes",
+    "items": [
+      "review"
+    ]
+  },
+  {
+    "id": "both_cancelled",
+    "items": [
+      "evidence_clear"
+    ]
+  },
+  {
+    "id": "one_completed",
+    "items": [
+      "review"
+    ]
+  },
+  {
+    "id": "warehouse_first",
+    "items": [
+      "evidence_clear"
+    ]
+  },
+  {
+    "id": "one_request",
+    "items": [
+      "review"
+    ]
+  },
+  {
+    "id": "open_order",
+    "items": [
+      "observe"
+    ]
+  },
+  {
+    "id": "missing_fulfillment",
+    "items": [
+      "review"
+    ]
+  },
+  {
+    "id": "conflicting_reads",
+    "items": [
+      "review"
+    ]
+  }
+]

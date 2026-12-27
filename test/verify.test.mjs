@@ -72,20 +72,29 @@ test('reject duplicate IDs, invalid fields, empty suites, unknown rules and malf
 })
 test('offline diagnostic UI with file input agrees with CLI on every example', async t=>{
   const {json}=sandbox(t)
-  const ui={output:{dataset:{}},suite:{},results:{},run:{}}
-  const ctx=vm.createContext({document:{getElementById:id=>ui[id]},TextDecoder})
-  for (const name of ['engine','ui']) vm.runInContext(read(pkg+'check/'+name+'.js'),ctx)
+  function element(){
+    return {dataset:{},children:[],replaceChildren(){this.children=[]},
+      append(...xs){this.children.push(...xs)},setAttribute(){}}
+  }
+  const ui={}
+  const doc={documentElement:{},createElement:element,querySelectorAll:()=>[],
+    getElementById:id=>ui[id] ||= element()}
+  const ctx=vm.createContext({document:doc,URLSearchParams,location:{search:'?case=own&lang=zh'},TextDecoder})
+  for (const name of ['engine','samples','ui']) vm.runInContext(read(pkg+'check/'+name+'.js'),ctx)
   const file=p=>({size:read(p).length,arrayBuffer:async()=>readFileSync(p)})
   ui.suite.files=[file(suite)]
   for (const [fileName,code] of [['pass',0],['fail',1],['missing',3]]) {
     ui.results.files=[file(sample(fileName))]
     ui.results.onchange()
     await ui.run.onclick()
-    assert.equal(ui.output.dataset.status,json(['verify',suite,sample(fileName)],code).verdict)
+    assert.equal(ui.receipt.hidden,false)
+    assert.equal(ui.badge.dataset.verdict,json(['verify',suite,sample(fileName)],code).verdict)
   }
   ui.results.files=[file(pkg+'NOTICE')]
   await ui.run.onclick()
-  assert.match(ui.output.textContent,/输入无效/)
+  assert.match(ui.feedback.textContent,/核对 case.v1/)
+  assert.equal(ui.receipt.hidden,true)
+  assert.equal(ui.grade.hidden,true)
 })
 test('help, version and plugin distribution paths', t=>{
   const {run}=sandbox(t)

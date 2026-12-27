@@ -1,0 +1,93 @@
+{
+  "version": "case.v1",
+  "cases": [
+    {
+      "id": "same_totals_different_boxes",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "both_cancelled",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "evidence_clear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one_completed",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warehouse_first",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one_request",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open_order",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "observe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing_fulfillment",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conflicting_reads",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "review"
+          ]
+        }
+      ]
+    }
+  ]
+}

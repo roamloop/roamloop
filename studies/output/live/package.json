@@ -1,0 +1,15 @@
+{
+  "name": "roamloop-mcp-regressions",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "ajv": "8.17.1",
+    "fs201": "npm:@modelcontextprotocol/server-filesystem@2.0.1",
+    "fs210": "npm:@modelcontextprotocol/server-filesystem@2.1.0",
+    "fs260": "npm:@modelcontextprotocol/server-filesystem@2.6.0",
+    "mem224": "npm:@modelcontextprotocol/server-memory@2.2.4"
+  },
+  "overrides": {
+    "glob": "15.0.16"
+  }
+}

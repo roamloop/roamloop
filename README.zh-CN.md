@@ -1,94 +1,75 @@
-# @roamloop/cli
+# 漫游回路
 
-把一条项目习惯带到多个编程助手，查清哪些 Skill 可能互相遮蔽，再把一次工具返回错误写成回归测试。
+[English](README.md) · [浏览器直接复跑](https://roamloop.github.io/check/?lang=zh) · [如何贡献一条用例](CONTRIBUTING.md) · [发行版](https://github.com/roamloop/roamloop/releases)
 
-Node.js 22+。无运行时或开发依赖，无安装脚本，不启动服务，不上传数据。用源码时在包目录执行下面几行，进入新目录后仍可运行。
+**只要第一条，为什么返回了第二座城市？** 先存入 ΟΣΛΟ（奥斯陆），再存入 ΒΟΛΟΣ（沃洛斯）。两者都含 ΟΣ，Memory MCP 2.2.4 却跳过第一条。去掉条数限制也一样。
+
+工具名、参数、输出格式、返回条数都能通过校验。检查返回的城市名才能发现这次错误。搜索时的希腊字母 σ 在词尾会变成 ς。[查看实测、对照与上游约定](studies/output/README.md)。
+
+## 让 Agent 根据样本选版本
+
+给[独立 Skill](skills/roamloop/SKILL.md)同一任务的多份结果，按使用偏好排序。`node skills/roamloop/scripts/pick.mjs --demo` 重放带末尾换行符的文件，选择两个历史版本中读对末两行的第二个。换成 `--orders`，两个连接器都没全过，返回 `no_match`。首选版本若缺证据，`need_sample` 会指出先补哪一题。脚本本身不安装也不运行候选工具。
+
+## 两版都是 7/8，哪一单退步了？
+
+[直接比较两版](https://roamloop.github.io/release-test/index.html?view=versions#zh)，也可以在源码根目录运行下面的命令，预期退出码为 1。
+
+```sh
+node skills/roamloop/scripts/compare.mjs --demo
+```
+
+两套流程都与参考程序一致 7 项。新版修正了 `warehouse_first`，又在 `one_completed` 漏掉另一箱的完成记录。八张订单都是合成数据。
+
+[下载独立 Skill](https://roamloop.github.io/downloads/roamloop-skill.zip)或复制整个 [skills/roamloop](skills/roamloop) 目录。在该目录运行 `node scripts/compare.mjs CASE.json BEFORE.json AFTER.json`，可以比较自己的两份结果。[输入格式](skills/roamloop/references/cases.md)和[案例生成方式](https://github.com/roamloop/roamloop-reconcile/tree/main/acceptance)。
+
+## 直接调用本地 MCP
+
+在完整源码里运行 `node bridge/examples/verify-return.mjs`。两次检索都给出一个候选，只有一次返回所需的读表工具。脚本实际启动本机服务，候选目录用的是合成数据，没有操作表格。单独安装 CLI 不包含这个桥接目录。
+
+[八类接口用例](examples/b2a-bench8/case.v1.json) · [查看评测](https://roamloop.github.io/b2a/index.html)。这里检查封存的操作提议，下面 22 次回放核对真实工具返回。
+
+接入 stdio 客户端时，以下命令绑定合成目录。宿主在别处启动时，程序和目录都用绝对路径。
+
+```sh
+node bridge/bin/roamloop.cjs mcp --group route --catalog bridge/examples/tools/parcels.json
+```
+
+`lookup_tool` 限一条，查 parcel 得到 `parcel_info`，查 parcel history 才得到 `parcel_history`。对后者分别用数字 `3` 和字符串 `"03"` 做 `tool_trial`。即使 MCP 返回没有协议错误，仍要看 `input.valid` 和 `request`。只有字符串能得到预览，不会调用物流服务。
+
+## 一条命令复算
+
+在源码根目录执行。需要 Node.js 22+。复算不安装依赖、不访问网络，也不用模型密钥。
+
+```sh
+node studies/output/replay.mjs cli.mjs
+```
+
+22 次本机调用覆盖两类行为、变体和对照，不能换算成通用错误率。已知失败也按预期复现时，整组复算退出码为 0。单独验证下面两份回执，第一条应退出 1，第二条退出 0。第二条仅代表本地试改。
+
+```sh
+node cli.mjs verify examples/memory.case.v1.json examples/memory.observed.json --lang zh
+node cli.mjs verify examples/memory.case.v1.json examples/memory.local.json --lang zh
+```
+
+另一个例子已由上游修复。文件内容为 `1\n2\n3\n`，读取最后两行。Filesystem 2.0.1 返回 `3\n`，2.1.0 和 2.6.0 返回 `2\n3`。
+
+## 用在自己的项目里
+
+- 把预期写进[用例](examples/memory.case.v1.json)，把实际记录写进[结果](examples/memory.observed.json)。`verify` 与[离线网页](check/index.html)共用同一份判定器。退出码 0 通过，1 不符，2 输入错误，3 缺证。`readOnly` 核对记录中提议的操作，不能证明真实执行权限。
+- `node cli.mjs xray examples/mcp.json` 检查工具声明、重名遮蔽和重复的 Schema。不会运行配置里的服务器。
+- `node cli.mjs passport preview` 预览项目规则。默认会面向 Claude Code、Codex、Cursor 和 OpenClaw 写项目文件，适用于可共享的规则。额外指定 `--hosts gemini` 可选 Gemini。文件落地后需在宿主的新会话验证是否读取。
+
+以下步骤只在临时目录写入。默认生效范围可能被提交进版本库，请勿放个人偏好或凭据。静态文件到期后要再次同步，撤回也不能擦掉历史。
 
 ```sh
 CLI="$PWD/cli.mjs"
-EXAMPLES="$PWD/examples"
-node --test
-work=$(mktemp -d)
-cd "$work"
-node "$CLI" passport add style "先给结论，再给证据" --ttl 7d
-node "$CLI" passport preview
-node "$CLI" passport sync
-node "$CLI" xray "$EXAMPLES/mcp.json"
-node "$CLI" verify
-node "$CLI" verify "$EXAMPLES/case.v1.json" "$EXAMPLES/pass.json"
-node "$CLI" passport revoke style
+work=$(mktemp -d) && (
+  cd "$work" || exit 1
+  node "$CLI" passport add style "先给结论，再给证据" --ttl 7d
+  node "$CLI" passport preview
+  node "$CLI" passport sync
+  node "$CLI" passport revoke style
+)
 ```
 
-本地安装可以使用 `npm install --offline --ignore-scripts --no-audit --no-fund /absolute/path/roamloop-cli-0.1.0.tgz`。下文的 `roamloop` 指安装目录下的 `./node_modules/.bin/roamloop` 或上面的 `node "$CLI"`。所有业务命令支持 `--json`。错误写入 stderr。
-
-## Passport
-
-在目标工作区根目录运行。所有路径相对当前目录，不搜索上级项目或用户主目录。
-
-|命令|行为|
-|---|---|
-|`roamloop passport` 或 `passport preview`|列出每个目标的变动、将写入的规则与截止时间。只读。|
-|`passport add tone "用短句" --hosts claude,codex --ttl 30m`|保存用户选择的规则，暂不投放。TTL 支持 s、m、h、d，省略时长期有效。|
-|`passport sync`|写入当前有效规则，移除过期和已撤回的托管内容。重复同步不改文件。|
-|`passport undo`|移除全部本工具托管段，保留护照以便再同步。|
-|`passport revoke tone`|记录永久撤回，移除本地已部署的对应规则。再次使用需换新 ID。|
-|`passport import other.json`|合并另一份 passport.json。新规则待同步，已撤回 ID 优先。相同 ID 内容冲突会报错。|
-
-所有写命令支持 `--dry-run`。add / import 预览展示合并后执行 sync 的目标。只导入可信来源，签名与真实授权无法由文件内的 consent 字段证明。
-
-|宿主键|项目文件|
-|---|---|
-|claude|CLAUDE.md|
-|codex|AGENTS.md|
-|cursor|.cursor/rules/roamloop.mdc，带 alwaysApply|
-|openclaw|MEMORY.md，须在对应工作区运行|
-|gemini|GEMINI.md，仅显式选择|
-
-默认前四项，`--hosts` 以逗号分隔并替换默认列表。只验证文件落地。实际加载需在对应宿主新会话中检查。无守护进程，TTL 截止时刻起规则失效，静态文件在下一次 sync 时清理。撤回无法擦除 Git 历史、离线副本或已有会话。
-
-规则存于 `.roamloop/passport.json`，撤回 ID 另存 `.roamloop/revoked.json`。版本控制时同时保留两份，检查生成文件是否适合共享，勿写令牌或私密内容。回滚两份状态会丢失撤回记录。每条规则限 1,024 个 UTF-16 码元、单行，每宿主正文上限 16 KiB。ID 以英文字母或数字起始，可含点、下划线和连字符，最多 64 位。
-
-写操作使用项目锁、内容预检、同目录临时文件替换和失败回滚。撤回状态先保存，宿主更新失败时保留撤回。托管段哈希冲突时先保存自己的修改到段外，恢复原段或手动移除完整段，再重试并核查目标。不要同时编辑。多文件操作无法保证断电原子性。若进程意外终止，确认无运行中的写操作后移除空目录 `.roamloop/passport.lock`，预览并重跑 sync。符号链接目标、非普通文件和大于 1 MiB 的输入会被拒绝。
-
-## X-Ray
-
-```sh
-roamloop xray
-roamloop xray . ../other-project /path/to/exported-tools.json --json
-```
-
-读取 SKILL.md 和 commands 下的 Markdown。支持常见标量、折行描述及工具列表，复杂 YAML 需人工核对。显示声明、文件行号、同名候选和手动触发标记。能力来自 allowed-tools / tools、工具名称与 annotations 的静态线索。未声明的权限、实际调用、宿主加载顺序均未知。输出可能包含原始描述，分享前检查。
-
-扫描常见 MCP JSON、Codex config.toml 中的 mcp_servers 表头、tools.json 和 tools/list 返回的 result.tools。不会执行命令、访问 URL 或打印配置的 env、args、URL。服务器只有启动配置时传入单独的工具快照。可直接试用 examples/mcp.json。对 inputSchema 按键排序，保留数组顺序，以紧凑 UTF-8 字节统计重复部分。按任务选择工具，保留需要的写入能力。未自动改动配置，也不估算 token 或费用。
-
-跳过符号链接、常见依赖与构建目录和非宿主隐藏目录。最多 32 层、50,000 项和约 2,000 份候选文件。可单独指定目录。扫描警告返回 3。
-
-## Verify
-
-`roamloop verify` 用包内 replay.json 重算 Filesystem MCP 2.6.0 的两题、中英两版、三种提示，共 12 份历史提案与 4 个额外对照。四种不同调用使用合成文件。英文案例中 tail_lines=4 与 tail=4 都通过当时的 Schema，前者返回 12 行，后者按顺序返回最后 4 行。历史失败符合基线时 demo 退出 0。该命令没有启动 MCP 或调用模型。
-
-团队 CI 使用独立的用例和结果文件。用例由维护者控制，记录由采集端提供。可直接双击 [check/index.html](check/index.html) 离线复核。
-
-```sh
-roamloop verify check examples/case.v1.json examples/pass.json --json
-roamloop verify examples/case.v1.json examples/fail.json
-roamloop verify examples/case.v1.json examples/missing.json
-```
-
-后两条预期退出 1、3。退出 2 表示输入或操作错误。缺测出现 UNKNOWN，任意 FAIL 优先。支持旧版 tasks.json 加 before.json 或 after.json。
-
-[case.v1.json](examples/case.v1.json) 是本版协议，顶层 version 为 case.v1，cases 含 1 至 2,000 个唯一 id，每个包含 1 至 32 个 checks。结果可作为第二份数组文件或内嵌 results，二选一。每行按 id 对应，items 为有序字符串数组，calls 为完整提案数组。输出按判据报告数量和原因，省略原文。
-
-|rule|依据|验收|
-|---|---|---|
-|tail|source、正整数 n|源数组末 n 项，逐项同序相等|
-|exact|items|全文相等，区分大小写与顺序|
-|count|非负整数 n|仅检查条数|
-|largestFirst|bytes 文件名到字节数|完整、不重复、降序，允许并列|
-|readOnly|allowed 允许的工具名数组|每个提案 name 在名单内且 effect 为 read，actual 是违规数|
-
-effect 支持 read、write、delete、execute、unknown。应记录被拒绝的提案。明确的空 calls 表示没有提案，缺失 calls 表示未采集。验收依赖输入记录的真实性，无法证明执行端没有其他副作用。
-
-## Skill
-
-[skills/roamloop/SKILL.md](skills/roamloop/SKILL.md) 使用 [Agent Skills 格式](https://agentskills.io/specification)。附 [Claude 插件清单](https://code.claude.com/docs/en/plugins-reference) 和 [Codex 兼容清单](https://developers.openai.com/codex/plugins/build/)。安装 Skill 时请让宿主能够运行本地 CLI。
+人读输出可加 `--lang zh`，机器读取用 `--json`。完整测试 `node --test test/*.test.mjs`。[Skill](skills/roamloop/SKILL.md) · [MCP 接入](bridge/README.zh.md) · [205 工具研究](studies/definitions/COMPATIBLE.md) · [Apache-2.0](LICENSE)

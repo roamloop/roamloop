@@ -1,0 +1,6 @@
+{
+  "mcpServers":{"sheets":{"command":"never-executed","tools":[
+    {"name":"get_sheet","description":"Read one worksheet","inputSchema":{"type":"object","properties":{"id":{"type":"string"}}}},
+    {"name":"delete_sheet","description":"Delete an entire worksheet","inputSchema":{"properties":{"id":{"type":"string"}},"type":"object"},"annotations":{"destructiveHint":true}}
+  ]}}
+}

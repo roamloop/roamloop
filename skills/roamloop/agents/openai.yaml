@@ -1,0 +1,4 @@
+interface:
+  display_name: "RoamLoop"
+  short_description: "Choose a tool from samples or compare versions"
+  default_prompt: "Use $roamloop to compare two saved runs against my expected results and explain which cases changed."

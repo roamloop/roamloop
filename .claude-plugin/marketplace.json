@@ -2,11 +2,10 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "roamloop",
   "owner": {
-    "name": "RoamLoop Maintainers",
-    "email": "maintainers@roamloop.org"
+    "name": "RoamLoop Maintainers"
   },
   "metadata": {
-    "description": "Agent-native physical hardware runtime (Hardware-Anything) and portable multi-agent rule passport, Skill x-ray, and offline regression verifier (RoamLoop CLI)."
+    "description": "Check tool results, carry project instructions across agents and test a simulated actuator."
   },
   "plugins": [
     {
@@ -17,7 +16,7 @@
     },
     {
       "name": "hardware-anything",
-      "description": "Make local cameras, microphones, USB serial/ESP32, Feetech servos, and LAN SCPI instruments agent-native with endpoint-enforced safety.",
+      "description": "Inspect host sensors and compare simulated moves over MCP.",
       "version": "0.3.0",
       "source": {
         "source": "github",
